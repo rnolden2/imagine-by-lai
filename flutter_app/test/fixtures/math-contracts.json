@@ -1,0 +1,1382 @@
+[
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "addition",
+    "problemState": {
+      "num1": 759,
+      "num2": 5
+    },
+    "givenAnswer": "764"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "addition",
+    "problemState": {
+      "num1": 220,
+      "num2": 724
+    },
+    "givenAnswer": "944"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "addition",
+    "problemState": {
+      "num1": 49,
+      "num2": 339
+    },
+    "givenAnswer": "388"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "addition",
+    "problemState": {
+      "num1": 455,
+      "num2": 9
+    },
+    "givenAnswer": "464"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "addition",
+    "problemState": {
+      "num1": 610,
+      "num2": 965
+    },
+    "givenAnswer": "1575"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "addition",
+    "problemState": {
+      "num1": 212,
+      "num2": 414
+    },
+    "givenAnswer": "626"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "addition",
+    "problemState": {
+      "num1": 858,
+      "num2": 807
+    },
+    "givenAnswer": "1665"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "addition",
+    "problemState": {
+      "num1": 793,
+      "num2": 995
+    },
+    "givenAnswer": "1788"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "addition",
+    "problemState": {
+      "num1": 513,
+      "num2": 832
+    },
+    "givenAnswer": "1345"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "addition",
+    "problemState": {
+      "num1": 761,
+      "num2": 135
+    },
+    "givenAnswer": "896"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "addition",
+    "problemState": {
+      "num1": 862,
+      "num2": 518
+    },
+    "givenAnswer": "1380"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "addition",
+    "problemState": {
+      "num1": 545,
+      "num2": 761
+    },
+    "givenAnswer": "1306"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "addition",
+    "problemState": {
+      "num1": 508,
+      "num2": 561
+    },
+    "givenAnswer": "1069"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "addition",
+    "problemState": {
+      "num1": 813,
+      "num2": 668
+    },
+    "givenAnswer": "1481"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "addition",
+    "problemState": {
+      "num1": 735,
+      "num2": 967
+    },
+    "givenAnswer": "1702"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "addition",
+    "problemState": {
+      "num1": 989,
+      "num2": 23
+    },
+    "givenAnswer": "1012"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "addition",
+    "problemState": {
+      "num1": 582,
+      "num2": 885
+    },
+    "givenAnswer": "1467"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "addition",
+    "problemState": {
+      "num1": 942,
+      "num2": 699
+    },
+    "givenAnswer": "1641"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "addition",
+    "problemState": {
+      "num1": 10,
+      "num2": 87
+    },
+    "givenAnswer": "97"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "addition",
+    "problemState": {
+      "num1": 422,
+      "num2": 198
+    },
+    "givenAnswer": "620"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "subtraction",
+    "problemState": {
+      "num1": 456,
+      "num2": 378
+    },
+    "givenAnswer": "78"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "subtraction",
+    "problemState": {
+      "num1": 941,
+      "num2": 366
+    },
+    "givenAnswer": "575"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "subtraction",
+    "problemState": {
+      "num1": 425,
+      "num2": 321
+    },
+    "givenAnswer": "104"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "subtraction",
+    "problemState": {
+      "num1": 289,
+      "num2": 190
+    },
+    "givenAnswer": "99"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "subtraction",
+    "problemState": {
+      "num1": 763,
+      "num2": 654
+    },
+    "givenAnswer": "109"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "subtraction",
+    "problemState": {
+      "num1": 377,
+      "num2": 299
+    },
+    "givenAnswer": "78"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "subtraction",
+    "problemState": {
+      "num1": 413,
+      "num2": 363
+    },
+    "givenAnswer": "50"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "subtraction",
+    "problemState": {
+      "num1": 708,
+      "num2": 134
+    },
+    "givenAnswer": "574"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "subtraction",
+    "problemState": {
+      "num1": 682,
+      "num2": 679
+    },
+    "givenAnswer": "3"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "subtraction",
+    "problemState": {
+      "num1": 958,
+      "num2": 496
+    },
+    "givenAnswer": "462"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "subtraction",
+    "problemState": {
+      "num1": 233,
+      "num2": 145
+    },
+    "givenAnswer": "88"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "subtraction",
+    "problemState": {
+      "num1": 830,
+      "num2": 513
+    },
+    "givenAnswer": "317"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "subtraction",
+    "problemState": {
+      "num1": 362,
+      "num2": 115
+    },
+    "givenAnswer": "247"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "subtraction",
+    "problemState": {
+      "num1": 49,
+      "num2": 28
+    },
+    "givenAnswer": "21"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "subtraction",
+    "problemState": {
+      "num1": 484,
+      "num2": 243
+    },
+    "givenAnswer": "241"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "subtraction",
+    "problemState": {
+      "num1": 100,
+      "num2": 46
+    },
+    "givenAnswer": "54"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "subtraction",
+    "problemState": {
+      "num1": 458,
+      "num2": 139
+    },
+    "givenAnswer": "319"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "subtraction",
+    "problemState": {
+      "num1": 735,
+      "num2": 688
+    },
+    "givenAnswer": "47"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "subtraction",
+    "problemState": {
+      "num1": 857,
+      "num2": 319
+    },
+    "givenAnswer": "538"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "subtraction",
+    "problemState": {
+      "num1": 754,
+      "num2": 247
+    },
+    "givenAnswer": "507"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "multiplication",
+    "problemState": {
+      "num1": 2,
+      "num2": 10
+    },
+    "givenAnswer": "20"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "multiplication",
+    "problemState": {
+      "num1": 4,
+      "num2": 6
+    },
+    "givenAnswer": "24"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "multiplication",
+    "problemState": {
+      "num1": 10,
+      "num2": 1
+    },
+    "givenAnswer": "10"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "multiplication",
+    "problemState": {
+      "num1": 3,
+      "num2": 10
+    },
+    "givenAnswer": "30"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "multiplication",
+    "problemState": {
+      "num1": 12,
+      "num2": 12
+    },
+    "givenAnswer": "144"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "multiplication",
+    "problemState": {
+      "num1": 7,
+      "num2": 3
+    },
+    "givenAnswer": "21"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "multiplication",
+    "problemState": {
+      "num1": 1,
+      "num2": 7
+    },
+    "givenAnswer": "7"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "multiplication",
+    "problemState": {
+      "num1": 2,
+      "num2": 9
+    },
+    "givenAnswer": "18"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "multiplication",
+    "problemState": {
+      "num1": 6,
+      "num2": 10
+    },
+    "givenAnswer": "60"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "multiplication",
+    "problemState": {
+      "num1": 12,
+      "num2": 1
+    },
+    "givenAnswer": "12"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "multiplication",
+    "problemState": {
+      "num1": 4,
+      "num2": 5
+    },
+    "givenAnswer": "20"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "multiplication",
+    "problemState": {
+      "num1": 7,
+      "num2": 3
+    },
+    "givenAnswer": "21"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "multiplication",
+    "problemState": {
+      "num1": 1,
+      "num2": 8
+    },
+    "givenAnswer": "8"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "multiplication",
+    "problemState": {
+      "num1": 6,
+      "num2": 4
+    },
+    "givenAnswer": "24"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "multiplication",
+    "problemState": {
+      "num1": 3,
+      "num2": 9
+    },
+    "givenAnswer": "27"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "multiplication",
+    "problemState": {
+      "num1": 6,
+      "num2": 10
+    },
+    "givenAnswer": "60"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "multiplication",
+    "problemState": {
+      "num1": 10,
+      "num2": 7
+    },
+    "givenAnswer": "70"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "multiplication",
+    "problemState": {
+      "num1": 2,
+      "num2": 8
+    },
+    "givenAnswer": "16"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "multiplication",
+    "problemState": {
+      "num1": 10,
+      "num2": 11
+    },
+    "givenAnswer": "110"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "multiplication",
+    "problemState": {
+      "num1": 9,
+      "num2": 7
+    },
+    "givenAnswer": "63"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "division",
+    "problemState": {
+      "num1": 20,
+      "num2": 2
+    },
+    "givenAnswer": "10"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "division",
+    "problemState": {
+      "num1": 24,
+      "num2": 4
+    },
+    "givenAnswer": "6"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "division",
+    "problemState": {
+      "num1": 10,
+      "num2": 10
+    },
+    "givenAnswer": "1"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "division",
+    "problemState": {
+      "num1": 88,
+      "num2": 8
+    },
+    "givenAnswer": "11"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "division",
+    "problemState": {
+      "num1": 120,
+      "num2": 12
+    },
+    "givenAnswer": "10"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "division",
+    "problemState": {
+      "num1": 110,
+      "num2": 11
+    },
+    "givenAnswer": "10"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "division",
+    "problemState": {
+      "num1": 27,
+      "num2": 3
+    },
+    "givenAnswer": "9"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "division",
+    "problemState": {
+      "num1": 64,
+      "num2": 8
+    },
+    "givenAnswer": "8"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "division",
+    "problemState": {
+      "num1": 54,
+      "num2": 6
+    },
+    "givenAnswer": "9"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "division",
+    "problemState": {
+      "num1": 66,
+      "num2": 11
+    },
+    "givenAnswer": "6"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "division",
+    "problemState": {
+      "num1": 100,
+      "num2": 10
+    },
+    "givenAnswer": "10"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "division",
+    "problemState": {
+      "num1": 72,
+      "num2": 9
+    },
+    "givenAnswer": "8"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "division",
+    "problemState": {
+      "num1": 18,
+      "num2": 9
+    },
+    "givenAnswer": "2"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "division",
+    "problemState": {
+      "num1": 77,
+      "num2": 7
+    },
+    "givenAnswer": "11"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "division",
+    "problemState": {
+      "num1": 7,
+      "num2": 7
+    },
+    "givenAnswer": "1"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "division",
+    "problemState": {
+      "num1": 36,
+      "num2": 9
+    },
+    "givenAnswer": "4"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "division",
+    "problemState": {
+      "num1": 121,
+      "num2": 11
+    },
+    "givenAnswer": "11"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "division",
+    "problemState": {
+      "num1": 66,
+      "num2": 6
+    },
+    "givenAnswer": "11"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "division",
+    "problemState": {
+      "num1": 50,
+      "num2": 5
+    },
+    "givenAnswer": "10"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "division",
+    "problemState": {
+      "num1": 28,
+      "num2": 4
+    },
+    "givenAnswer": "7"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "fractions",
+    "problemState": {
+      "numerator": 1,
+      "denominator": 2
+    },
+    "givenAnswer": "1/2"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "fractions",
+    "problemState": {
+      "numerator": 1,
+      "denominator": 3
+    },
+    "givenAnswer": "1/3"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "fractions",
+    "problemState": {
+      "numerator": 1,
+      "denominator": 4
+    },
+    "givenAnswer": "1/4"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "fractions",
+    "problemState": {
+      "numerator": 1,
+      "denominator": 2
+    },
+    "givenAnswer": "1/2"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "fractions",
+    "problemState": {
+      "numerator": 1,
+      "denominator": 2
+    },
+    "givenAnswer": "1/2"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "fractions",
+    "problemState": {
+      "numerator": 5,
+      "denominator": 12
+    },
+    "givenAnswer": "5/12"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "fractions",
+    "problemState": {
+      "numerator": 6,
+      "denominator": 12
+    },
+    "givenAnswer": "6/12"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "fractions",
+    "problemState": {
+      "numerator": 2,
+      "denominator": 4
+    },
+    "givenAnswer": "2/4"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "fractions",
+    "problemState": {
+      "numerator": 3,
+      "denominator": 4
+    },
+    "givenAnswer": "3/4"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "fractions",
+    "problemState": {
+      "numerator": 1,
+      "denominator": 2
+    },
+    "givenAnswer": "1/2"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "fractions",
+    "problemState": {
+      "numerator": 1,
+      "denominator": 3
+    },
+    "givenAnswer": "1/3"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "fractions",
+    "problemState": {
+      "numerator": 5,
+      "denominator": 6
+    },
+    "givenAnswer": "5/6"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "fractions",
+    "problemState": {
+      "numerator": 1,
+      "denominator": 3
+    },
+    "givenAnswer": "1/3"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "fractions",
+    "problemState": {
+      "numerator": 1,
+      "denominator": 2
+    },
+    "givenAnswer": "1/2"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "fractions",
+    "problemState": {
+      "numerator": 1,
+      "denominator": 3
+    },
+    "givenAnswer": "1/3"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "fractions",
+    "problemState": {
+      "numerator": 1,
+      "denominator": 12
+    },
+    "givenAnswer": "1/12"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "fractions",
+    "problemState": {
+      "numerator": 2,
+      "denominator": 3
+    },
+    "givenAnswer": "2/3"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "fractions",
+    "problemState": {
+      "numerator": 1,
+      "denominator": 3
+    },
+    "givenAnswer": "1/3"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "fractions",
+    "problemState": {
+      "numerator": 1,
+      "denominator": 2
+    },
+    "givenAnswer": "1/2"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "fractions",
+    "problemState": {
+      "numerator": 2,
+      "denominator": 4
+    },
+    "givenAnswer": "2/4"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "time",
+    "problemState": {
+      "hour": 7,
+      "minute": 0
+    },
+    "givenAnswer": "7:00"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "time",
+    "problemState": {
+      "hour": 5,
+      "minute": 15
+    },
+    "givenAnswer": "5:15"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "time",
+    "problemState": {
+      "hour": 6,
+      "minute": 35
+    },
+    "givenAnswer": "6:35"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "time",
+    "problemState": {
+      "hour": 9,
+      "minute": 50
+    },
+    "givenAnswer": "9:50"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "time",
+    "problemState": {
+      "hour": 4,
+      "minute": 30
+    },
+    "givenAnswer": "4:30"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "time",
+    "problemState": {
+      "hour": 11,
+      "minute": 10
+    },
+    "givenAnswer": "11:10"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "time",
+    "problemState": {
+      "hour": 12,
+      "minute": 20
+    },
+    "givenAnswer": "12:20"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "time",
+    "problemState": {
+      "hour": 6,
+      "minute": 35
+    },
+    "givenAnswer": "6:35"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "time",
+    "problemState": {
+      "hour": 3,
+      "minute": 50
+    },
+    "givenAnswer": "3:50"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "time",
+    "problemState": {
+      "hour": 8,
+      "minute": 45
+    },
+    "givenAnswer": "8:45"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "time",
+    "problemState": {
+      "hour": 1,
+      "minute": 30
+    },
+    "givenAnswer": "1:30"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "time",
+    "problemState": {
+      "hour": 9,
+      "minute": 35
+    },
+    "givenAnswer": "9:35"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "time",
+    "problemState": {
+      "hour": 2,
+      "minute": 5
+    },
+    "givenAnswer": "2:05"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "time",
+    "problemState": {
+      "hour": 6,
+      "minute": 40
+    },
+    "givenAnswer": "6:40"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "time",
+    "problemState": {
+      "hour": 2,
+      "minute": 50
+    },
+    "givenAnswer": "2:50"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "time",
+    "problemState": {
+      "hour": 1,
+      "minute": 40
+    },
+    "givenAnswer": "1:40"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "time",
+    "problemState": {
+      "hour": 11,
+      "minute": 15
+    },
+    "givenAnswer": "11:15"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "time",
+    "problemState": {
+      "hour": 9,
+      "minute": 20
+    },
+    "givenAnswer": "9:20"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "time",
+    "problemState": {
+      "hour": 8,
+      "minute": 30
+    },
+    "givenAnswer": "8:30"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "time",
+    "problemState": {
+      "hour": 12,
+      "minute": 0
+    },
+    "givenAnswer": "12:00"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "number-recognition",
+    "problemState": {
+      "number": 19
+    },
+    "givenAnswer": "19"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "number-recognition",
+    "problemState": {
+      "number": 19
+    },
+    "givenAnswer": "19"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "number-recognition",
+    "problemState": {
+      "number": 11
+    },
+    "givenAnswer": "11"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "number-recognition",
+    "problemState": {
+      "number": 7
+    },
+    "givenAnswer": "7"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "number-recognition",
+    "problemState": {
+      "number": 8
+    },
+    "givenAnswer": "8"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "number-recognition",
+    "problemState": {
+      "number": 14
+    },
+    "givenAnswer": "14"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "number-recognition",
+    "problemState": {
+      "number": 1
+    },
+    "givenAnswer": "1"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "number-recognition",
+    "problemState": {
+      "number": 17
+    },
+    "givenAnswer": "17"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "number-recognition",
+    "problemState": {
+      "number": 19
+    },
+    "givenAnswer": "19"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "number-recognition",
+    "problemState": {
+      "number": 14
+    },
+    "givenAnswer": "14"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "number-recognition",
+    "problemState": {
+      "number": 20
+    },
+    "givenAnswer": "20"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "number-recognition",
+    "problemState": {
+      "number": 17
+    },
+    "givenAnswer": "17"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "number-recognition",
+    "problemState": {
+      "number": 11
+    },
+    "givenAnswer": "11"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "number-recognition",
+    "problemState": {
+      "number": 9
+    },
+    "givenAnswer": "9"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "number-recognition",
+    "problemState": {
+      "number": 14
+    },
+    "givenAnswer": "14"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "number-recognition",
+    "problemState": {
+      "number": 10
+    },
+    "givenAnswer": "10"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "number-recognition",
+    "problemState": {
+      "number": 4
+    },
+    "givenAnswer": "4"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "number-recognition",
+    "problemState": {
+      "number": 13
+    },
+    "givenAnswer": "13"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "number-recognition",
+    "problemState": {
+      "number": 18
+    },
+    "givenAnswer": "18"
+  },
+  {
+    "childId": 2,
+    "sessionId": "e1c12a2d-5ebf-4d85-84c8-c135b6998e63",
+    "operation": "number-recognition",
+    "problemState": {
+      "number": 16
+    },
+    "givenAnswer": "16"
+  }
+]
