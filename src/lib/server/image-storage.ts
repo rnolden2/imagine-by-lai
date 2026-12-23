@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { Storage, type GetFilesOptions } from '@google-cloud/storage';
 import { GCS_BUCKET_NAME } from './secrets';
-import { getSupabase, throwSupabaseError } from './db';
+import { getDatabase, throwFirestoreError } from './db';
 
 const STORY_IMAGE_PREFIX = 'imagine-by-lai/story-images';
 const SIGNED_URL_LIFETIME_MS = 60 * 60 * 1000;
@@ -50,9 +50,9 @@ export async function getSignedImageUrl(objectName: string): Promise<string> {
 
 export async function uploadStoryImage(imageBuffer: Buffer): Promise<StoredStoryImage> {
 	const objectName = `${STORY_IMAGE_PREFIX}/${Date.now()}-${randomUUID()}.png`;
-	const db = await getSupabase();
+	const db = await getDatabase();
 	const reservation = await db.rpc('app_schedule_story_image_cleanup', { p_object: objectName });
-	if (reservation.error) throwSupabaseError('reserving story image cleanup', reservation.error);
+	if (reservation.error) throwFirestoreError('reserving story image cleanup', reservation.error);
 	const file = getBucket().file(objectName);
 
 	await file.save(imageBuffer, {
@@ -91,7 +91,7 @@ export async function listUnassignedStoryImages(
 	pageToken?: string,
 	findAssigned?: (objectNames: string[]) => Promise<Set<string>>
 ): Promise<{
-	images: { url: string; objectName: string; name: string; timeCreated: string }[];
+	images: { url: string; objectName: string; name: string; prompt?: string; timeCreated: string }[];
 	hasMore: boolean;
 	nextPageToken: string | null;
 }> {
@@ -108,6 +108,19 @@ export async function listUnassignedStoryImages(
 	const assignedBeyondLoadedPage = findAssigned
 		? await findAssigned(candidates.map((file) => file.name))
 		: new Set<string>();
+	const prompts = new Map<string, string>();
+	if (candidates.length && findAssigned) {
+		const db = await getDatabase();
+		const result = await db
+			.from('image_prompts')
+			.select('id,prompt')
+			.in(
+				'id',
+				candidates.map((f) => f.name)
+			);
+		if (result.error) throwFirestoreError('reading recovery prompts', result.error);
+		for (const r of result.data ?? []) prompts.set(r.id, r.prompt);
+	}
 	const images = await Promise.all(
 		candidates
 			.filter((file) => !assignedBeyondLoadedPage.has(file.name))
@@ -122,6 +135,10 @@ export async function listUnassignedStoryImages(
 					url,
 					objectName: file.name,
 					name: file.name.replace(`${STORY_IMAGE_PREFIX}/`, ''),
+					prompt: String(prompts.get(file.name) ?? file.metadata.metadata?.prompt ?? '').slice(
+						0,
+						4000
+					),
 					timeCreated: file.metadata.timeCreated as string
 				};
 			})

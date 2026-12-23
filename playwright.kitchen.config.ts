@@ -24,15 +24,14 @@ export default defineConfig({
 		timeout: 120000,
 		reuseExistingServer: false,
 		env: {
+			FIRESTORE_EMULATOR_HOST: process.env.FIRESTORE_EMULATOR_HOST || '127.0.0.1:8798',
 			WORD_KITCHEN_BROWSER_TEST: '1',
 			WORD_KITCHEN_BROWSER_QUOTA_TEST: '1',
 			WORD_KITCHEN_BROWSER_SHARED_TEST: '1',
 			HOST: 'localhost',
 			PORT: '4176',
 			PROTOCOL_HEADER: 'x-forwarded-proto',
-			ADMIN_PASSWORD: 'kitchen-browser-test-password',
-			SUPABASE_URL: 'https://kitchen-tests.supabase.co',
-			SUPABASE_SERVICE_ROLE_KEY: 'kitchen-browser-test-server-key-never-use-in-production'
+			ADMIN_PASSWORD: 'kitchen-browser-test-password'
 		}
 	}
 });

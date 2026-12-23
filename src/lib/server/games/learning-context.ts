@@ -1,5 +1,5 @@
 import { error } from '@sveltejs/kit';
-import { getSupabase } from '#lib/server/db';
+import { getDatabase } from '#lib/server/db';
 import { GRADE_WORD_LISTS } from '#lib/server/spelling-words';
 import {
 	settingsSchema,
@@ -11,7 +11,7 @@ import { selectWords, normalizeAnswer, type Candidate } from '#lib/games/word-ki
 import { checkResult } from './common';
 
 export async function learningContext(childId: number) {
-	const db = await getSupabase();
+	const db = await getDatabase();
 	const [childResult, settingsResult] = await Promise.all([
 		db.from('child_profiles').select('id,grade,name').eq('id', childId).maybeSingle(),
 		db.from('game_child_settings').select('settings,revision').eq('child_id', childId).maybeSingle()

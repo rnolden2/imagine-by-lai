@@ -1,7 +1,7 @@
 import { z } from 'zod';
 
 export const gradeSchema = z.enum(['TK', 'K', '1', '2', '3', '4', '5', '6', '7', '8']);
-const schema = z.object({
+export const profileSchema = z.object({
 	name: z.string().trim().min(1).max(120),
 	grade: gradeSchema,
 	gender: z.enum(['boy', 'girl']),
@@ -14,7 +14,7 @@ const schema = z.object({
 });
 export function parseProfile(form: FormData) {
 	const themes = form.getAll('storyThemes');
-	return schema.safeParse({
+	return profileSchema.safeParse({
 		name: form.get('name'),
 		grade: form.get('grade'),
 		gender: form.get('gender'),

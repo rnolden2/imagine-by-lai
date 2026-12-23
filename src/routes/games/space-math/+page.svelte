@@ -23,12 +23,13 @@
 	let continueButton: HTMLButtonElement;
 	let questionHeading: HTMLHeadingElement;
 
-	onMount(() =>
-		watchMathSettings(
+	onMount(() => {
+		if (data.guest) return;
+		return watchMathSettings(
 			(mathSettings) => (data = { ...data, mathSettings }),
 			(failed) => (settingsError = failed)
-		)
-	);
+		);
+	});
 
 	function settingsFor(user: NonNullable<typeof selectedUser>) {
 		return resolveMathSettings(
@@ -75,6 +76,7 @@
 			visited += 1;
 			void tick().then(() => continueButton?.focus({ preventScroll: true }));
 		}
+		if (data.guest) return;
 		const attemptSession = sessionId;
 		void savePracticeAttempt('math', {
 			childId: selectedUser.id,
@@ -235,7 +237,11 @@
 		{:else if data.users.length}
 			<div class="text-center">
 				<h2 class="text-2xl font-extrabold">Who’s ready to explore?</h2>
-				<p class="mt-3 text-indigo-200">Choose your name to start your journey.</p>
+				<p class="mt-3 text-indigo-200">
+					{data.guest
+						? 'Choose a grade to start your journey.'
+						: 'Choose your name to start your journey.'}
+				</p>
 			</div>
 		{/if}
 		<p class="mt-7 text-center text-xs text-indigo-200/80">

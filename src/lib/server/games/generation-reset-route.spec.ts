@@ -2,7 +2,7 @@ import { beforeEach, expect, it, vi } from 'vitest';
 import { randomUUID } from 'node:crypto';
 
 const mocks = vi.hoisted(() => ({ rpc: vi.fn(), enqueue: vi.fn() }));
-vi.mock('#lib/server/db', () => ({ getSupabase: async () => ({ rpc: mocks.rpc }) }));
+vi.mock('#lib/server/db', () => ({ getDatabase: async () => ({ rpc: mocks.rpc }) }));
 vi.mock('#lib/server/games/queue', () => ({ enqueueAndDispatchGeneration: mocks.enqueue }));
 vi.mock('#lib/server/games/generation', () => ({ generationPolicy: { dailyJobs: 5 } }));
 vi.mock('#lib/server/games/revisions', () => ({ reviseRecipe: vi.fn() }));

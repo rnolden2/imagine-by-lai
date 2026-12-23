@@ -1,4 +1,4 @@
-import { getSupabase } from '#lib/server/db';
+import { getDatabase } from '#lib/server/db';
 import { validateRecipe } from '#lib/games/word-kitchen/contracts';
 import { access } from './authorization';
 import { checkResult } from './common';
@@ -9,7 +9,7 @@ import type { RequestEvent } from '@sveltejs/kit';
 
 export async function library(event: RequestEvent) {
 	const scope = await access(event);
-	const db = await getSupabase();
+	const db = await getDatabase();
 	const children =
 		checkResult(await db.from('child_profiles').select('id,name,grade').in('id', scope.childIds)) ??
 		[];

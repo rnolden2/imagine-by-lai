@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { createAdminSession } from '../src/lib/server/admin-session';
 
 const operations = [
 	'addition',
@@ -11,6 +12,14 @@ const operations = [
 ];
 
 test.beforeEach(async ({ context }) => {
+	// Keep gameplay tests independent of the shared parent login rate limit.
+	await context.addCookies([
+		{
+			name: 'session',
+			value: createAdminSession('math-browser-test-password'),
+			url: 'http://localhost:4175'
+		}
+	]);
 	await context.route('**/*', (route) =>
 		new URL(route.request().url()).hostname === 'localhost' ? route.continue() : route.abort()
 	);
@@ -18,10 +27,6 @@ test.beforeEach(async ({ context }) => {
 
 async function saveOperation(page: Page, operation: string) {
 	await page.goto('/settings');
-	if (new URL(page.url()).pathname === '/login') {
-		await page.getByLabel('Password', { exact: true }).fill('math-browser-test-password');
-		await page.getByRole('button', { name: 'Login', exact: true }).click();
-	}
 	await page.getByRole('button', { name: 'Math Operations', exact: true }).click();
 	const form = page
 		.locator('form')

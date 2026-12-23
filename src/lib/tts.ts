@@ -73,9 +73,10 @@ export function stopSpeaking(): void {
 	}
 }
 
-function browserSpeak(text: string, slow: boolean): void {
+export function browserSpeak(text: string, slow = false): void {
 	if (typeof window === 'undefined') return;
 	const synth = window.speechSynthesis;
+	if (!synth) return;
 	if (synth.speaking) synth.cancel();
 	const utt = new SpeechSynthesisUtterance(text);
 	utt.rate = slow ? 0.75 : 0.85;

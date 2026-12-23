@@ -12,8 +12,8 @@ const mock = vi.hoisted(() => ({
 }));
 vi.mock('./secrets', () => ({ GCS_BUCKET_NAME: 'fixture-bucket' }));
 vi.mock('./db', () => ({
-	getSupabase: async () => ({ rpc: mock.rpc }),
-	throwSupabaseError: () => {
+	getDatabase: async () => ({ rpc: mock.rpc }),
+	throwFirestoreError: () => {
 		throw new Error('Database unavailable');
 	}
 }));

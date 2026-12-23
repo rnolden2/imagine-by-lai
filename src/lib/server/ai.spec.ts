@@ -51,7 +51,8 @@ it('defaults to OpenAI for stories, including image-based stories, without loadi
 	expect(await generateStoryText('Tell a story')).toBe('A story.');
 	expect(await generateStoryText('Use this picture', png)).toBe('A story.');
 	expect(mocks.responses.mock.calls[0][0]).toMatchObject({
-		model: 'gpt-5.1',
+		model: 'gpt-6-luna',
+		reasoning: { effort: 'none' },
 		input: 'Tell a story',
 		store: false,
 		max_output_tokens: 6000
@@ -89,7 +90,7 @@ it('reserves the selected provider before any story request and reserves fallbac
 });
 
 it('returns PNG bytes for storage and honors configured OpenAI models', async () => {
-	mocks.env.OPENAI_IMAGE_MODEL = 'gpt-image-1.5';
+	mocks.env.OPENAI_IMAGE_MODEL = 'gpt-image-2.6-flare';
 	mocks.env.OPENAI_TEXT_MODEL = 'configured-text-model';
 	mocks.images.mockResolvedValue({ data: [{ b64_json: png.toString('base64') }] });
 	mocks.responses.mockResolvedValue({ status: 'completed', output_text: 'A story.' });
@@ -97,7 +98,7 @@ it('returns PNG bytes for storage and honors configured OpenAI models', async ()
 	expect(await generateStoryImage('A puppy')).toEqual(png);
 	await generateStoryText('A puppy');
 	expect(mocks.images).toHaveBeenCalledWith(
-		expect.objectContaining({ model: 'gpt-image-1.5', n: 1, output_format: 'png' }),
+		expect.objectContaining({ model: 'gpt-image-2.6-flare', n: 1, output_format: 'png' }),
 		{ timeout: 42_500 }
 	);
 	expect(mocks.responses.mock.calls[0][0].model).toBe('configured-text-model');
@@ -182,9 +183,9 @@ it('switches all generation back to Gemini without accessing OpenAI credentials'
 		definition: 'An animal.'
 	});
 	expect(mocks.gemini.mock.calls.map(([request]) => request.model)).toEqual([
-		'gemini-2.5-pro',
-		'gemini-2.5-flash-image',
-		'gemini-2.5-pro'
+		'gemini-2.5-flash-lite',
+		'gemini-3.1-flash-lite-image',
+		'gemini-2.5-flash-lite'
 	]);
 	for (const [request] of mocks.gemini.mock.calls) {
 		expect(request.config).toMatchObject({

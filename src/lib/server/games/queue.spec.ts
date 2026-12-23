@@ -22,7 +22,7 @@ vi.mock('#lib/server/runtime-config', () => ({
 	}
 }));
 vi.mock('#lib/server/db', () => ({
-	getSupabase: async () => ({ from: mocks.from, rpc: mocks.rpc })
+	getDatabase: async () => ({ from: mocks.from, rpc: mocks.rpc })
 }));
 vi.mock('./generation', () => ({ enqueueGeneration: mocks.enqueue }));
 vi.mock('./maintenance', () => ({ collectAssets: mocks.collectAssets }));

@@ -11,6 +11,7 @@ declare global {
 		}
 		interface Locals {
 			requestId?: string;
+			guest?: boolean;
 			access?: import('#lib/server/games/authorization').AccessScope;
 			user?: {
 				isAdmin: boolean;

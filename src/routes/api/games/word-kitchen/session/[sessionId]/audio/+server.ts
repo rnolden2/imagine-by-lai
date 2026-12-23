@@ -20,7 +20,7 @@ export const POST: RequestHandler = async (e) => {
 		error(409, 'Step changed.');
 	await limit(`audio:${row.id}`, 90, 60);
 	const phrase = step.word ?? step.instruction;
-	const voice = 'en-US-Neural2-H';
+	const voice = 'en-US-Wavenet-H';
 	const key = hash({ phrase, voice, slow: b.slow, version: 1 });
 	storage ??= new Storage();
 	const file = storage.bucket(GCS_BUCKET_NAME).file(`imagine-by-lai/word-kitchen/audio/${key}.mp3`);

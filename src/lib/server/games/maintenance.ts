@@ -1,12 +1,12 @@
 import { Storage } from '@google-cloud/storage';
-import { getSupabase } from '#lib/server/db';
+import { getDatabase } from '#lib/server/db';
 import { GCS_BUCKET_NAME } from '#lib/server/secrets';
 import { checkResult, rpc } from './common';
 let storage: Storage | undefined;
 /** Delete only fenced, unreferenced revisions after the seven-day quarantine. */
 export async function collectAssets() {
 	await rpc('wk_quarantine_assets', {});
-	const db = await getSupabase();
+	const db = await getDatabase();
 	const revisions =
 		checkResult(
 			await db

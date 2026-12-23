@@ -3,20 +3,20 @@
 	import { page } from '$app/state';
 
 	const dbPhrases = [
-		'supabase',
+		'database',
 		'database',
 		'child profiles',
 		'math settings',
 		'spelling words',
 		'stories',
-		'postgrest'
+		'firestore'
 	];
 
 	let status = $derived(page.status);
 	let error = $derived(page.error as App.Error | null);
 	let message = $derived(error?.message ?? 'The app could not finish loading this page.');
 	let isDatabaseError = $derived(
-		error?.code === 'SUPABASE_CONNECTION' ||
+		error?.code === 'FIRESTORE_CONNECTION' ||
 			status === 503 ||
 			dbPhrases.some((phrase) => message.toLowerCase().includes(phrase))
 	);
@@ -28,12 +28,7 @@
 	let help = $derived(
 		error?.help ??
 			(isDatabaseError
-				? [
-						'Verify the deployed secrets: supabase_url and SUPABASE_SERVICE_ROLE_KEY.',
-						'Confirm the Supabase project is online and the service role key has not been rotated.',
-						'Run the schema SQL manually in the Supabase SQL Editor before using the app.',
-						'Refresh after the deployment secrets are available to the Cloud Run service.'
-					]
+				? ['Check the Cloud Run service account access to Firestore database hazel.']
 				: ['Refresh the page. If it happens again, check the server logs for the request.'])
 	);
 

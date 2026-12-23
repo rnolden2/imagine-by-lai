@@ -1,6 +1,6 @@
 import { randomInt, randomUUID } from 'node:crypto';
 import { error, type RequestEvent } from '@sveltejs/kit';
-import { getSupabase } from '#lib/server/db';
+import { getDatabase } from '#lib/server/db';
 import {
 	validateRecipe,
 	type GameEvent,
@@ -50,7 +50,7 @@ export function compatible(recipe: Recipe, exclusions: string[]) {
 	);
 }
 export async function sessionRow(event: RequestEvent, id: string) {
-	const db = await getSupabase();
+	const db = await getDatabase();
 	const row = checkResult(
 		await db
 			.from('game_sessions')
@@ -98,7 +98,7 @@ export async function startSession(
 	const scope = await requireChild(event, childId);
 	if (preview && !scope.parent) error(403, 'Parent access required.');
 	await limit(`start:${scope.deviceId ?? 'parent'}`, 20, 3600);
-	const db = await getSupabase();
+	const db = await getDatabase();
 	const revision = checkResult(
 		await db.from('game_recipe_revisions').select('definition').eq('id', revisionId).maybeSingle()
 	);
@@ -126,7 +126,7 @@ export async function startSession(
 export async function submitEvent(event: RequestEvent, id: string, input: GameEvent) {
 	const row = await sessionRow(event, id);
 	await limit(`event:${id}`, 180, 60);
-	const db = await getSupabase();
+	const db = await getDatabase();
 	const previous = checkResult(
 		await db
 			.from('game_session_events')

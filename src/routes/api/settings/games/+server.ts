@@ -1,7 +1,7 @@
 import { reviseRecipe } from '#lib/server/games/revisions';
 import { json, error } from '@sveltejs/kit';
 import { z } from 'zod';
-import { getSupabase } from '#lib/server/db';
+import { getDatabase } from '#lib/server/db';
 import { settingsSchema } from '#lib/games/word-kitchen/contracts';
 import {
 	requireParent,
@@ -58,7 +58,7 @@ export const POST: RequestHandler = async (e) => {
 	requireParent(e);
 	requireOrigin(e);
 	const b = await readBody(e, schema);
-	const db = await getSupabase();
+	const db = await getDatabase();
 	if ('childId' in b) await requireChild(e, b.childId);
 	switch (b.action) {
 		case 'reset_generation_limit':

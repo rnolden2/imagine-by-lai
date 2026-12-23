@@ -1,0 +1,769 @@
+{
+	"TK": [
+		{
+			"icon": "💧",
+			"prompt": "Rain falls in a cup. What happens?",
+			"answer": "It fills up",
+			"alternatives": ["It dries up"],
+			"why": "Each drop adds a little more water."
+		},
+		{
+			"icon": "🚂",
+			"prompt": "Two toy trains are hooked together. You pull one. What follows?",
+			"answer": "The other train",
+			"alternatives": ["The rug"],
+			"why": "The hook lets one train pull the next."
+		},
+		{
+			"icon": "🧱",
+			"prompt": "You take away the bottom block. What happens to the tower?",
+			"answer": "It falls",
+			"alternatives": ["It grows"],
+			"why": "The bottom block held the others up."
+		},
+		{
+			"icon": "🛁",
+			"prompt": "Water goes down the drain. What happens to the bath?",
+			"answer": "Less water",
+			"alternatives": ["More water"],
+			"why": "Water leaves through the hole."
+		},
+		{
+			"icon": "🛝",
+			"prompt": "A friend is still on the slide. What keeps both kids safe?",
+			"answer": "Wait for a turn",
+			"alternatives": ["Slide right now"],
+			"why": "Waiting gives your friend room to move away."
+		},
+		{
+			"icon": "🐦",
+			"prompt": "Birds eat seeds from a dish. What is left?",
+			"answer": "Fewer seeds",
+			"alternatives": ["More seeds"],
+			"why": "Each bite takes seeds out of the dish."
+		},
+		{
+			"icon": "🥁",
+			"prompt": "One drum beats. Three more join in. What do you hear?",
+			"answer": "Louder beats",
+			"alternatives": ["Quiet time"],
+			"why": "Lots of drums make a big sound together."
+		},
+		{
+			"icon": "🌱",
+			"prompt": "You plant a seed. When will you see a big plant?",
+			"answer": "After many sleeps",
+			"alternatives": ["Right now"],
+			"why": "A plant needs time to grow."
+		},
+		{
+			"icon": "🧩",
+			"prompt": "One puzzle piece is gone. What do you see?",
+			"answer": "A hole",
+			"alternatives": ["Two puzzles"],
+			"why": "Each piece fills one spot."
+		},
+		{
+			"icon": "🚗",
+			"prompt": "A toy car blocks a narrow tunnel. What must the next car do?",
+			"answer": "Wait",
+			"alternatives": ["Drive through"],
+			"why": "There is only room for one car at a time."
+		},
+		{
+			"icon": "🪣",
+			"prompt": "Your bucket has a hole. Water drips out. What gets wet?",
+			"answer": "The floor below",
+			"alternatives": ["The ceiling above"],
+			"why": "Drops fall from the bucket to the floor."
+		},
+		{
+			"icon": "🫧",
+			"prompt": "You pop one bubble. What is left in the air?",
+			"answer": "Fewer bubbles",
+			"alternatives": ["More bubbles"],
+			"why": "Each pop takes one bubble away."
+		},
+		{
+			"icon": "🧺",
+			"prompt": "Everyone puts toys in the basket. How does the floor look?",
+			"answer": "More clear",
+			"alternatives": ["More messy"],
+			"why": "Many little hands help clear the floor."
+		},
+		{
+			"icon": "🌧️",
+			"prompt": "You stand under a big umbrella in the rain. What stays dry?",
+			"answer": "Your head",
+			"alternatives": ["The umbrella top"],
+			"why": "The top catches rain before it hits you."
+		},
+		{
+			"icon": "🤝",
+			"prompt": "Two kids hold a blanket. One lets go. What happens?",
+			"answer": "One end drops",
+			"alternatives": ["Both ends stay up"],
+			"why": "Each friend holds up one end."
+		}
+	],
+	"K": [
+		{
+			"icon": "🌻",
+			"prompt": "A big plant shades a little plant. What changes for the little plant?",
+			"answer": "Less sun",
+			"alternatives": ["More sun"],
+			"why": "The big leaves block some light."
+		},
+		{
+			"icon": "🦆",
+			"prompt": "One duck swims away from the group. What changes?",
+			"answer": "The group gets smaller",
+			"alternatives": ["The group gets bigger"],
+			"why": "One less duck is swimming with the group."
+		},
+		{
+			"icon": "🚰",
+			"prompt": "A cup is full. You keep pouring. What happens?",
+			"answer": "Water spills out",
+			"alternatives": ["The cup grows"],
+			"why": "A full cup has no room for more."
+		},
+		{
+			"icon": "🛞",
+			"prompt": "A wagon loses a wheel. What gets harder?",
+			"answer": "Rolling it",
+			"alternatives": ["Seeing it"],
+			"why": "The wheels work together to help it roll."
+		},
+		{
+			"icon": "🧤",
+			"prompt": "One mitten is missing. What happens when you go out wearing just one?",
+			"answer": "One hand feels cold",
+			"alternatives": ["Both hands are covered"],
+			"why": "A pair keeps both hands warm."
+		},
+		{
+			"icon": "🍎",
+			"prompt": "Each friend adds an apple to a bowl. What happens to the pile?",
+			"answer": "It grows",
+			"alternatives": ["It shrinks"],
+			"why": "Little gifts add up to a big pile."
+		},
+		{
+			"icon": "🚌",
+			"prompt": "A bus is full. What makes room for a new rider?",
+			"answer": "Someone gets off",
+			"alternatives": ["Someone sits taller"],
+			"why": "When a rider leaves, a seat opens up."
+		},
+		{
+			"icon": "🧊",
+			"prompt": "Ice sits in a warm bowl. What will you see after a while?",
+			"answer": "A puddle",
+			"alternatives": ["A bigger ice cube"],
+			"why": "Warmth slowly turns ice into water."
+		},
+		{
+			"icon": "🐌",
+			"prompt": "A snail eats holes in a leaf. What is left for the next snail?",
+			"answer": "Less leaf",
+			"alternatives": ["More leaf"],
+			"why": "Both snails eat from the same leaf."
+		},
+		{
+			"icon": "🚪",
+			"prompt": "Kids crowd a doorway. How can they get through easily?",
+			"answer": "Take turns",
+			"alternatives": ["All push at once"],
+			"why": "The door has room for only a few kids at a time."
+		},
+		{
+			"icon": "🎨",
+			"prompt": "Two kids paint on one sheet. One covers it all. What is left for the other kid?",
+			"answer": "No blank space",
+			"alternatives": ["Lots of blank space"],
+			"why": "Each brush stroke uses a bit of their shared space."
+		},
+		{
+			"icon": "🚲",
+			"prompt": "Your bike bell rings. A walker hears it. What can they tell?",
+			"answer": "A bike is near",
+			"alternatives": ["The bike is blue"],
+			"why": "The bell sends a sound to let people know you are coming."
+		},
+		{
+			"icon": "📚",
+			"prompt": "Books are all over the rug. Where can we put them to find them tomorrow?",
+			"answer": "On the book shelf",
+			"alternatives": ["Under different chairs"],
+			"why": "One book spot helps everyone know where to look."
+		},
+		{
+			"icon": "🐕",
+			"prompt": "Your dog drinks the last drop. What helps the next dog get a drink?",
+			"answer": "Fill the bowl",
+			"alternatives": ["Move the empty bowl"],
+			"why": "Two dogs share the water, so we need to put more in."
+		},
+		{
+			"icon": "🎵",
+			"prompt": "A song stops during freeze dance. What helps everyone freeze together?",
+			"answer": "Listen for the quiet",
+			"alternatives": ["Look at your shoes"],
+			"why": "The same sound tells everyone when to stop."
+		}
+	],
+	"Grade 1": [
+		{
+			"icon": "🌳",
+			"prompt": "A tree loses its leaves. What changes below it on a sunny day?",
+			"answer": "More sun hits the ground",
+			"alternatives": ["More shade covers the ground", "The grass gets no light"],
+			"why": "Leaves used to catch light on its way down."
+		},
+		{
+			"icon": "🧃",
+			"prompt": "We have four juice boxes. Five friends each want one. What will happen?",
+			"answer": "One friend will need another box",
+			"alternatives": ["One box will be left", "Everyone gets a whole box"],
+			"why": "There are more friends than boxes."
+		},
+		{
+			"icon": "📬",
+			"prompt": "No one takes letters out of the mailbox. More come each day. What happens?",
+			"answer": "It gets full",
+			"alternatives": ["It gets lighter", "It stays empty"],
+			"why": "Letters pile up when they go in but never come out."
+		},
+		{
+			"icon": "🐝",
+			"prompt": "Bees carry dust called pollen from flower to flower. Fewer bees visit. What may happen?",
+			"answer": "Less pollen moves",
+			"alternatives": ["More pollen moves by bee", "All the flowers move"],
+			"why": "With fewer helpers, fewer trips may get made."
+		},
+		{
+			"icon": "🏀",
+			"prompt": "One ball rolls away during a passing game. What gets the game going again?",
+			"answer": "Bring the ball back",
+			"alternatives": ["Make the circle bigger", "Clap faster"],
+			"why": "Each player needs the ball to pass it on."
+		},
+		{
+			"icon": "🥕",
+			"prompt": "You water a carrot seed. Why wait before digging it up?",
+			"answer": "Roots take time to grow",
+			"alternatives": ["It grows in one blink", "Digging makes it grow"],
+			"why": "Some changes start where we cannot see them."
+		},
+		{
+			"icon": "🧦",
+			"prompt": "Clean socks and dirty socks get mixed up. What helps next time?",
+			"answer": "Use a basket for dirty socks",
+			"alternatives": ["Use one pile for all socks", "Mix them every day"],
+			"why": "A separate spot keeps the two groups apart."
+		},
+		{
+			"icon": "🦋",
+			"prompt": "Caterpillars need leaves to eat. We pick all the leaves. What happens next?",
+			"answer": "They must find food elsewhere",
+			"alternatives": ["They have more to eat", "The stems grow leaves at once"],
+			"why": "Picking leaves changes the food supply."
+		},
+		{
+			"icon": "🧸",
+			"prompt": "Everyone wants the same bear. What gives each child a turn?",
+			"answer": "Pass it when a timer rings",
+			"alternatives": ["Keep it all day", "Hide it until lunch"],
+			"why": "The timer tells us when to switch."
+		},
+		{
+			"icon": "🔦",
+			"prompt": "A flashlight needs two batteries. One is missing. What helps it shine?",
+			"answer": "Put in the missing battery",
+			"alternatives": ["Hold it higher", "Shine it at a wall"],
+			"why": "Both batteries must be in place for power to flow."
+		},
+		{
+			"icon": "🪴",
+			"prompt": "The soil is still wet. How can you tell when to water again?",
+			"answer": "Check the soil later",
+			"alternatives": ["Keep pouring all day", "Count the leaves once"],
+			"why": "The soil gives a clue about how much water is left."
+		},
+		{
+			"icon": "🎒",
+			"prompt": "Every day you add a book to your bag and take none out. What changes?",
+			"answer": "It gets heavier",
+			"alternatives": ["It gets lighter", "It weighs the same"],
+			"why": "Each book adds a little weight."
+		},
+		{
+			"icon": "🛤️",
+			"prompt": "Two toy tracks have a gap. What lets the train reach the other side?",
+			"answer": "Join the tracks",
+			"alternatives": ["Add a bigger station", "Add cars to the train"],
+			"why": "The train needs a path all the way across."
+		},
+		{
+			"icon": "🦜",
+			"prompt": "One bird calls. Its friend calls back. What tells the first bird it was heard?",
+			"answer": "The reply",
+			"alternatives": ["Its own first call", "A quiet branch"],
+			"why": "A sound goes out and a sound comes back."
+		},
+		{
+			"icon": "🧹",
+			"prompt": "Sand keeps coming in on our shoes. What helps keep it out?",
+			"answer": "Wipe shoes at the door",
+			"alternatives": ["Sweep once a week", "Move the sand to a corner"],
+			"why": "A mat catches sand before it gets inside."
+		}
+	],
+	"Grade 2": [
+		{
+			"icon": "🍞",
+			"prompt": "Our class eats three rolls a day. We bake two a day. What happens to our supply?",
+			"answer": "It slowly shrinks",
+			"alternatives": ["It stays the same", "It grows by two a day"],
+			"why": "Each day we use one more roll than we replace."
+		},
+		{
+			"icon": "🐛",
+			"prompt": "Birds eat bugs. Bugs eat lettuce. If birds leave, what might happen to the lettuce?",
+			"answer": "More leaves get eaten",
+			"alternatives": ["The bugs lose their food", "Fewer bugs eat leaves"],
+			"why": "Fewer birds can mean more hungry bugs."
+		},
+		{
+			"icon": "🏫",
+			"prompt": "Everyone talks louder to be heard. What happens to the room?",
+			"answer": "It gets even louder",
+			"alternatives": ["It gets quieter", "Only one voice gets louder"],
+			"why": "More noise makes others raise their voices too."
+		},
+		{
+			"icon": "🧥",
+			"prompt": "You feel hot and take off a coat. What tells you if that helped?",
+			"answer": "How warm you feel later",
+			"alternatives": ["How many buttons it has", "What time you put it on"],
+			"why": "Checking again tells you if your change worked."
+		},
+		{
+			"icon": "📖",
+			"prompt": "Readers keep losing their place. What small change helps every time they stop?",
+			"answer": "Put a bookmark in each book",
+			"alternatives": ["Buy longer books", "Read the first page again"],
+			"why": "A bookmark saves a clue for the next reading time."
+		},
+		{
+			"icon": "🚿",
+			"prompt": "The shower takes a minute to warm up. You turn it hotter every second. What might go wrong?",
+			"answer": "It gets too hot later",
+			"alternatives": ["It stays cold forever", "The water stops flowing"],
+			"why": "The first change is still on its way when you make the next one."
+		},
+		{
+			"icon": "🍽️",
+			"prompt": "Kids wash plates faster than one helper can dry them. Where does a pile grow?",
+			"answer": "By the drying towel",
+			"alternatives": ["In the clean cupboard only", "On the lunch tables"],
+			"why": "Wet plates arrive faster than the helper can dry them."
+		},
+		{
+			"icon": "🐠",
+			"prompt": "Two kids feed the same fish without telling each other. What helps avoid double meals?",
+			"answer": "Mark a chart after feeding",
+			"alternatives": ["Use bigger scoops", "Leave two bags of food"],
+			"why": "A shared mark tells the next helper the job is done."
+		},
+		{
+			"icon": "🎻",
+			"prompt": "Practice helps Jo play better. Playing better makes Jo want to practice. What may happen next?",
+			"answer": "Jo practices even more",
+			"alternatives": ["Jo forgets every song", "Practice time must shrink"],
+			"why": "Getting better makes Jo want to repeat the action that helped."
+		},
+		{
+			"icon": "🌧️",
+			"prompt": "Rain runs off a roof into a barrel. The pipe comes loose. What changes?",
+			"answer": "Less water reaches the barrel",
+			"alternatives": ["The barrel fills faster", "More rain falls on the roof"],
+			"why": "A broken link changes where the water goes."
+		},
+		{
+			"icon": "🪁",
+			"prompt": "A kite pulls hard. You let out a little string. What should you watch before letting out more?",
+			"answer": "Where the kite goes",
+			"alternatives": ["Who made the string", "The color of the handle"],
+			"why": "Watch what one change does before making another."
+		},
+		{
+			"icon": "🪑",
+			"prompt": "We add chairs to fit more kids. Now the aisles are too narrow. Who has a new problem?",
+			"answer": "Kids trying to walk through",
+			"alternatives": ["Kids looking for a seat", "Kids needing a pencil"],
+			"why": "More seats can leave less space to move."
+		},
+		{
+			"icon": "🥪",
+			"prompt": "Every lunch has a long line on pizza day. What would show if a second line helps?",
+			"answer": "Compare wait times on two pizza days",
+			"alternatives": ["Count tables one morning", "Ask who likes pizza"],
+			"why": "Comparing similar days helps us see a change in waiting."
+		},
+		{
+			"icon": "🌱",
+			"prompt": "A path across grass saves time. More kids use it each day. Why might it get wider?",
+			"answer": "More feet wear down the edges",
+			"alternatives": ["Fewer feet touch the grass", "Grass grows faster under shoes"],
+			"why": "A worn path draws walkers, and walkers wear the path more."
+		},
+		{
+			"icon": "🚌",
+			"prompt": "A bus arrives late. The class waits for its riders. What else might start late?",
+			"answer": "The class trip",
+			"alternatives": ["Yesterday’s lunch", "The sunrise"],
+			"why": "One delay can pass along to the next part of a plan."
+		}
+	],
+	"Grade 3": [
+		{
+			"icon": "🍂",
+			"prompt": "Leaves fall faster than volunteers rake. What would stop the pile from growing?",
+			"answer": "Rake as many as fall",
+			"alternatives": ["Rake half as many as fall", "Start with a smaller pile"],
+			"why": "Matching what comes in and goes out keeps the pile steady."
+		},
+		{
+			"icon": "🐺",
+			"prompt": "Wolves hunt deer. Deer eat young trees. If wolves leave and deer multiply, what might happen?",
+			"answer": "Fewer young trees survive",
+			"alternatives": ["More young trees survive", "Fewer trees get nibbled"],
+			"why": "More deer can put more pressure on the same food supply."
+		},
+		{
+			"icon": "💡",
+			"prompt": "A light turns off when a room is empty. Which part tells it when to act?",
+			"answer": "A sensor that spots movement",
+			"alternatives": ["A bulb that shines brighter", "A longer power cord"],
+			"why": "The sensor sends information that controls the light."
+		},
+		{
+			"icon": "🎟️",
+			"prompt": "One ticket booth serves five people a minute. Eight arrive each minute. What changes?",
+			"answer": "The line grows by three a minute",
+			"alternatives": ["The line shrinks by three a minute", "Five people stay in line"],
+			"why": "Three more people join than leave each minute."
+		},
+		{
+			"icon": "⚽",
+			"prompt": "Only skilled players get turns. Turns build skill. What could help beginners catch up?",
+			"answer": "Rotate turns",
+			"alternatives": ["Give top players longer turns", "Keep the same starting team"],
+			"why": "Turns lead to skill, which used to earn even more turns."
+		},
+		{
+			"icon": "🌲",
+			"prompt": "A park plants tiny trees for shade. What should it plan for this summer?",
+			"answer": "Temporary shade while trees grow",
+			"alternatives": ["Full shade from the new trees", "Removing all shade tents today"],
+			"why": "Planting happens now, but a wide leafy top takes years."
+		},
+		{
+			"icon": "🗑️",
+			"prompt": "The school adds trash cans. Litter drops, but trash bags fill faster. What could reduce waste at its source?",
+			"answer": "Switch to reusable trays",
+			"alternatives": ["Buy larger trash bags", "Empty cans more often"],
+			"why": "Reusing trays means fewer items enter the trash."
+		},
+		{
+			"icon": "📚",
+			"prompt": "A library buys more books, but returns sit in carts for days. What gets books back to readers sooner?",
+			"answer": "Schedule shelving time",
+			"alternatives": ["Order more book carts", "Allow longer checkouts"],
+			"why": "The slow step is moving returned books onto shelves."
+		},
+		{
+			"icon": "🌊",
+			"prompt": "A wall keeps water off one yard but sends it next door. What should the team check?",
+			"answer": "Both yards’ water paths",
+			"alternatives": ["Only the dry yard", "Only the wall’s height"],
+			"why": "Water crosses property lines, so the plan needs a wider view."
+		},
+		{
+			"icon": "🎤",
+			"prompt": "A microphone picks up its own speaker. Each pass gets louder. What breaks this cycle?",
+			"answer": "Turn the mic away",
+			"alternatives": ["Turn the speaker up", "Move the mic closer to it"],
+			"why": "Less sound goes back into the mic to get louder again."
+		},
+		{
+			"icon": "🧊",
+			"prompt": "A cooler warms up each time it opens. How could a team keep drinks cold longer?",
+			"answer": "Grab drinks in batches",
+			"alternatives": ["Open it to check every minute", "Leave the lid slightly open"],
+			"why": "Fewer openings let less warm air in."
+		},
+		{
+			"icon": "🌼",
+			"prompt": "More flowers draw bees. Bees help flowers make seeds. What could complete the cycle?",
+			"answer": "Seeds grow into more flowers",
+			"alternatives": ["Bees fly to their nest", "Flowers close at night"],
+			"why": "New flowers can attract another round of bees."
+		},
+		{
+			"icon": "🏃",
+			"prompt": "A runner starts too fast and tires early. Which clue helps them adjust during the next run?",
+			"answer": "Time for each lap",
+			"alternatives": ["Total races last year", "Number of shoes owned"],
+			"why": "Lap times give the runner useful information while they can still change speed."
+		},
+		{
+			"icon": "🛒",
+			"prompt": "A store runs out of milk every Friday. What record could help it order enough?",
+			"answer": "Daily deliveries and sales",
+			"alternatives": ["The price on one Tuesday", "The number of shelves alone"],
+			"why": "Tracking both arrivals and sales shows when supplies run low."
+		},
+		{
+			"icon": "🎨",
+			"prompt": "Three groups need one sink after art. What change cuts the rush without adding a sink?",
+			"answer": "Give each group a time",
+			"alternatives": ["Tell all groups to finish earlier together", "Move the line outside"],
+			"why": "Spreading arrivals gives the sink time to serve each group."
+		}
+	],
+	"Grade 4": [
+		{
+			"icon": "🚲",
+			"prompt": "A bike rack fills up daily. More racks attract new riders. Why might the racks fill again?",
+			"answer": "More kids start riding",
+			"alternatives": [
+				"The original riders need two spots each",
+				"New racks always hold fewer bikes"
+			],
+			"why": "Making riding easier can increase demand for spaces."
+		},
+		{
+			"icon": "🐟",
+			"prompt": "A pond gains 20 fish each spring and loses 25 each fall. What trend would you expect if this continues?",
+			"answer": "Five fewer fish each year",
+			"alternatives": ["Twenty more fish each year", "Five more fish each year"],
+			"why": "Both gains and losses matter over a whole year."
+		},
+		{
+			"icon": "🌡️",
+			"prompt": "A heater shuts off at 70 degrees and restarts below 68. What is this loop doing?",
+			"answer": "Keeping temperature near a target",
+			"alternatives": ["Making the room hotter without limit", "Keeping the heater on all day"],
+			"why": "The heater reacts to changes in ways that bring the room back toward its goal."
+		},
+		{
+			"icon": "👟",
+			"prompt": "A club rewards laps alone. Some runners cut corners. What rule best supports running the full distance?",
+			"answer": "Count laps that pass each checkpoint",
+			"alternatives": ["Double the prize for most laps", "Shorten the time to earn prizes"],
+			"why": "What the club measures shapes how runners act."
+		},
+		{
+			"icon": "🍅",
+			"prompt": "Two gardeners each water whenever the top soil looks dry. Roots stay soaked. What information would help most?",
+			"answer": "Moisture near the roots",
+			"alternatives": ["How tall the fence is", "How many cans they own"],
+			"why": "The surface can dry while water still collects below."
+		},
+		{
+			"icon": "📦",
+			"prompt": "An order takes two weeks. A shop reorders daily until it arrives. What problem is likely later?",
+			"answer": "Too many boxes arrive",
+			"alternatives": ["Only the first order arrives", "Delivery time drops to one day"],
+			"why": "Orders already on the way can pile up before the shop sees any results."
+		},
+		{
+			"icon": "🏞️",
+			"prompt": "A stream carries litter into a lake. Which fix reduces new litter reaching the lake?",
+			"answer": "Catch trash before the stream",
+			"alternatives": ["Clean the lake once in June", "Move litter to another shore"],
+			"why": "Stopping the incoming trash helps keep the lake clean after cleanup."
+		},
+		{
+			"icon": "🕸️",
+			"prompt": "Owls eat mice and insects. Mice also eat insects. Why is the effect of fewer owls on insects hard to predict?",
+			"answer": "More mice could eat more insects too",
+			"alternatives": ["Owls have only one food source", "Mice never affect insects"],
+			"why": "Insects may lose one hunter and face more of another."
+		},
+		{
+			"icon": "🎭",
+			"prompt": "More actors join a play, but rehearsal time stays fixed. What trade-off might the director face?",
+			"answer": "Less coaching per actor",
+			"alternatives": ["More time for every actor", "Fewer actors to organize"],
+			"why": "A larger cast shares the same number of minutes."
+		},
+		{
+			"icon": "🛝",
+			"prompt": "A slide stays crowded. Which observation best explains why the line grows?",
+			"answer": "More kids join per minute than slide down",
+			"alternatives": ["The slide is popular in a survey", "The line has ten kids at noon"],
+			"why": "A snapshot shows size. The two rates show why it changes."
+		},
+		{
+			"icon": "🧑‍🤝‍🧑",
+			"prompt": "A popular club gets more votes, so it gets more supplies and attracts more members. What could balance this?",
+			"answer": "Give each club a starter kit",
+			"alternatives": ["Give the biggest club extra votes", "Show only the biggest club at fairs"],
+			"why": "A basic kit lets smaller clubs grow even with few votes."
+		},
+		{
+			"icon": "🌧️",
+			"prompt": "A town replaces soil with pavement. Rain now rushes into drains. What change could slow that rush?",
+			"answer": "Add gardens that soak up rain",
+			"alternatives": ["Pave the remaining fields", "Remove plants along paths"],
+			"why": "Soil holds some water back so less reaches drains at once."
+		},
+		{
+			"icon": "📱",
+			"prompt": "A group chat sends a beep for every reply. Beeps bring people back to reply. What weakens this loop?",
+			"answer": "Group alerts by hour",
+			"alternatives": ["Make each beep louder", "Add a beep for every reaction"],
+			"why": "Fewer alerts create fewer chances for another quick reply."
+		},
+		{
+			"icon": "🚌",
+			"prompt": "A bus saves time by skipping a stop. What should the school check before keeping the change?",
+			"answer": "Walking plus riding time",
+			"alternatives": ["Only the bus driver’s time", "Only how many stops remain"],
+			"why": "A shorter ride may come with a much longer walk."
+		},
+		{
+			"icon": "🧪",
+			"prompt": "Two classes try new recycling signs. One also moves its bins. Which test best shows what the signs do?",
+			"answer": "Test just the signs on similar weeks",
+			"alternatives": [
+				"Change bins and signs together again",
+				"Count just one day after both changes"
+			],
+			"why": "Keeping other things similar helps separate the effect of the signs."
+		}
+	],
+	"Grade 5": [
+		{
+			"icon": "💧",
+			"prompt": "A reservoir holds 800 liters. Each day 90 enter and 110 leave. Which change keeps the level steady?",
+			"answer": "Use 20 fewer liters daily",
+			"alternatives": ["Add 20 liters once", "Increase daily use by 20 liters"],
+			"why": "A daily gap needs a daily change. A single refill only delays the drop."
+		},
+		{
+			"icon": "🏫",
+			"prompt": "A school rewards classes for reading the most books. Students switch to tiny books. What better tracks the goal of understanding?",
+			"answer": "Ask readers to explain key ideas",
+			"alternatives": ["Raise the book target", "Count only books checked out"],
+			"why": "A reward can steer effort toward what is counted instead of what matters."
+		},
+		{
+			"icon": "🌳",
+			"prompt": "A forest replants one seedling per tree cut. Why might nesting space still shrink?",
+			"answer": "Tree holes take years to form",
+			"alternatives": ["A seedling takes up less ground", "New leaves appear each spring"],
+			"why": "Equal tree counts can hide a long delay before new trees offer nesting holes."
+		},
+		{
+			"icon": "🚦",
+			"prompt": "A longer green light clears one street but backs up another. Which measure best tests the whole intersection?",
+			"answer": "Total wait on all streets",
+			"alternatives": ["Cars passing on the first street", "Length of the shortest line"],
+			"why": "Counting all waiting includes people affected on other streets."
+		},
+		{
+			"icon": "🦌",
+			"prompt": "More deer eat more grass. Less grass limits deer growth. What kind of feedback is this?",
+			"answer": "Balancing, because growth creates a limit",
+			"alternatives": [
+				"Reinforcing, because deer keep multiplying faster",
+				"No feedback, because grass is separate"
+			],
+			"why": "Growth reduces the food that supports more growth."
+		},
+		{
+			"icon": "📈",
+			"prompt": "A video gets views, so an app shows it more, earning more views. Which change weakens this reinforcing loop?",
+			"answer": "Show some videos at random",
+			"alternatives": ["Rank videos only by views", "Show top videos twice as often"],
+			"why": "Random spots reduce how strongly past views control future views."
+		},
+		{
+			"icon": "🥬",
+			"prompt": "A garden doubles planting but harvests barely rise. All beds share one small water tank. What should you test first?",
+			"answer": "Test more water on similar beds",
+			"alternatives": [
+				"Whether more seeds fit in each bed",
+				"Whether larger baskets hold more crops"
+			],
+			"why": "A limited resource can keep extra planting from raising the harvest."
+		},
+		{
+			"icon": "🚑",
+			"prompt": "A clinic schedules every minute to avoid idle time. One late visit delays the whole day. What builds in a buffer?",
+			"answer": "Add gaps between visits",
+			"alternatives": ["Schedule extra visits each hour", "Remove breaks from the schedule"],
+			"why": "Spare time absorbs small delays before they spread."
+		},
+		{
+			"icon": "🧃",
+			"prompt": "A cafeteria runs out of juice, then orders too much, then orders none. What might smooth the swings?",
+			"answer": "Use average sales and count pending orders",
+			"alternatives": ["Double orders after every shortage", "Order only when shelves are empty"],
+			"why": "Tracking demand and deliveries on the way prevents repeated overcorrection."
+		},
+		{
+			"icon": "🌍",
+			"prompt": "A factory reduces its own waste by sending scraps elsewhere. What shows whether total waste fell?",
+			"answer": "Find out where scraps end up",
+			"alternatives": ["Weigh only the factory’s bins", "Count trucks leaving the factory"],
+			"why": "Following material beyond the gate reveals whether waste moved or decreased."
+		},
+		{
+			"icon": "🚍",
+			"prompt": "Bus service is cut when riders drop. Longer waits drive more riders away. What could reverse the cycle?",
+			"answer": "Test frequent trips on busy routes",
+			"alternatives": ["Cut more trips as riders leave", "Stop publishing arrival times"],
+			"why": "Shorter waits may attract riders, helping support regular service."
+		},
+		{
+			"icon": "🪸",
+			"prompt": "Two reefs face the same heat wave. One has several species that eat algae. Why might it recover better if one species declines?",
+			"answer": "Other species can still control algae",
+			"alternatives": [
+				"Every species reacts exactly alike",
+				"More species prevent the water warming"
+			],
+			"why": "Several species doing similar work can keep a function going after a loss."
+		},
+		{
+			"icon": "🏠",
+			"prompt": "Homes use less electricity per hour with new cooling units, but run them longer. How can we tell if energy use fell?",
+			"answer": "Energy used on similar hot days",
+			"alternatives": ["Compare power used in one minute", "Count how many units were sold"],
+			"why": "Longer use can offset savings per hour."
+		},
+		{
+			"icon": "🛠️",
+			"prompt": "A team keeps fixing loose wheels. Most loosen after crossing the same bump. What test targets a possible root cause?",
+			"answer": "Smooth the bump and track loose wheels",
+			"alternatives": ["Buy more tools for repairs", "Repair wheels twice as often"],
+			"why": "Changing a shared cause and tracking results tests why the problem returns."
+		},
+		{
+			"icon": "🎓",
+			"prompt": "Tutors help students who later become tutors. Growth slows when all rooms fill. What best describes the pattern?",
+			"answer": "A reinforcing loop meets a space limit",
+			"alternatives": [
+				"A balancing loop makes unlimited tutors",
+				"Room size causes the early growth"
+			],
+			"why": "Each tutor can create more tutors, but meeting space limits how many can work."
+		}
+	]
+}

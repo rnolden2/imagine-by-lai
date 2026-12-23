@@ -33,9 +33,9 @@ vi.mock('#lib/server/games/authorization', () => ({
 	access: async () => ({ childIds: [1, 2], deviceId: null, parent: true })
 }));
 vi.mock('#lib/server/db', () => ({
-	getSupabase: async () => ({ from: (table: string) => query(table) }),
-	getSupabaseErrorMessage: () => 'Database unavailable',
-	throwSupabaseError: () => {
+	getDatabase: async () => ({ from: (table: string) => query(table) }),
+	getDatabaseErrorMessage: () => 'Database unavailable',
+	throwFirestoreError: () => {
 		throw new Error('Database unavailable');
 	}
 }));

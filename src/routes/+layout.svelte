@@ -42,7 +42,8 @@
 						class="font-semibold text-teal-800">Games</a
 					>{/if}
 				<a href={resolve('/science')} class="font-semibold text-indigo-800">Science</a>
-				<a href={resolve('/login')} class="hover:text-primary text-gray-600 transition-colors">
+				<a href={resolve('/slt')} class="font-semibold text-purple-800" title="System Level Thinking">SLT</a>
+				<a href={resolve('/settings')} class="hover:text-primary text-gray-600 transition-colors">
 					Settings 🔒
 				</a>
 				{#if data.user?.isAdmin}

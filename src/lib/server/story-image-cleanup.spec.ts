@@ -8,8 +8,8 @@ const mock = vi.hoisted(() => ({
 	parse: vi.fn()
 }));
 vi.mock('./db', () => ({
-	getSupabase: async () => ({ rpc: mock.rpc, from: mock.from }),
-	throwSupabaseError: () => {
+	getDatabase: async () => ({ rpc: mock.rpc, from: mock.from }),
+	throwFirestoreError: () => {
 		throw new Error('Database unavailable');
 	}
 }));

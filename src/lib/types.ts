@@ -17,7 +17,7 @@ export interface ChildProfile {
 	grade: string;
 	gender: 'boy' | 'girl';
 	character_description: string | null;
-	story_themes: string[]; // postgres text[] array
+	story_themes: string[]; // string array
 	story_length_minutes: number;
 }
 
@@ -33,7 +33,7 @@ export interface MathSettings {
 	id: number;
 	child_id: number; // Renamed from user_id
 	user_id?: number; // Backwards compatibility alias
-	operations: string[]; // postgres text[] array (addition, subtraction, etc.)
+	operations: string[]; // string array (addition, subtraction, etc.)
 	config: Record<string, unknown>; // JSONB config is validated before use.
 	updated_at: string;
 }

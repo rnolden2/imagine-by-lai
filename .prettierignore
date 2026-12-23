@@ -6,6 +6,7 @@ bun.lock
 bun.lockb
 
 # Miscellaneous
+/flutter_app/
 /static/
 /build/
 /.svelte-kit/
@@ -21,3 +22,5 @@ bun.lockb
 **/*.env
 **/*service-account*.json
 src/lib/server/api-project.json
+
+archive/

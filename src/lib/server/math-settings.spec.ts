@@ -10,8 +10,8 @@ const db = vi.hoisted(() => ({
 	delete: vi.fn()
 }));
 vi.mock('#lib/server/db', () => ({
-	getSupabase: db.get,
-	throwSupabaseError: (_: string, error: unknown) => {
+	getDatabase: db.get,
+	throwFirestoreError: (_: string, error: unknown) => {
 		throw error;
 	}
 }));

@@ -45,8 +45,9 @@ export const POST: RequestHandler = async (event) => {
 				input: { text },
 				voice: {
 					languageCode: 'en-US',
-					// en-US-Neural2-H is a warm, friendly female voice — great for kids
-					name: 'en-US-Neural2-H'
+					// WaveNet costs a quarter of Neural2 ($4 vs $16 per 1M characters)
+					// with a 4M-character monthly free tier.
+					name: 'en-US-Wavenet-H'
 				},
 				audioConfig: {
 					audioEncoding: 'MP3',

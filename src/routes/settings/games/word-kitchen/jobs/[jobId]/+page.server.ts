@@ -1,10 +1,10 @@
 import { error } from '@sveltejs/kit';
-import { getSupabase } from '#lib/server/db';
+import { getDatabase } from '#lib/server/db';
 import { requireParent, checkResult } from '#lib/server/games/common';
 import type { PageServerLoad } from './$types';
 export const load: PageServerLoad = async (e) => {
 	requireParent(e);
-	const db = await getSupabase();
+	const db = await getDatabase();
 	const job = checkResult(
 		await db
 			.from('game_generation_jobs')

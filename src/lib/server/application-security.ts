@@ -15,9 +15,10 @@ export async function authorizeRequest(event: RequestEvent) {
 	requireGameRoute(route);
 	if (
 		route === '/login' ||
+		route === '/api/mobile/session' ||
 		route === '/logout' ||
+		route === '/slt' ||
 		route === '/science' ||
-		route === '/games' ||
 		route === '/health/live' ||
 		route === '/health/ready'
 	)
@@ -36,8 +37,17 @@ export async function authorizeRequest(event: RequestEvent) {
 	try {
 		await access(event);
 	} catch (cause) {
-		if (isHttpError(cause) && cause.status === 403 && !route.startsWith('/api/'))
-			redirect(303, resolve('/login'));
+		if (isHttpError(cause) && cause.status === 403 && !route.startsWith('/api/')) {
+			if (
+				['GET', 'HEAD'].includes(event.request.method) &&
+				['/', '/games', '/math', '/spelling', '/games/space-math'].includes(route)
+			) {
+				event.locals.guest = true;
+				return;
+			}
+			if (route === '/') error(403, 'This device needs access to saved stories.');
+			redirect(303, resolve('/'));
+		}
 		throw cause;
 	}
 }

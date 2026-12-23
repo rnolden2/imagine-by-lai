@@ -22,10 +22,17 @@ const attempt = () => ({
 test('anonymous pages, data loads, API reads and mutations cannot expose personal data', async ({
 	request
 }) => {
-	for (const path of ['/', '/math', '/spelling', '/story/1', '/games/space-math', '/settings']) {
+	for (const path of ['/', '/math', '/spelling', '/games/space-math']) {
+		const response = await request.get(path, { maxRedirects: 0 });
+		expect(response.status()).toBe(200);
+		expect(await response.text()).not.toMatch(/Alex|Sam private story/);
+	}
+	for (const path of ['/story/1', '/settings']) {
 		const response = await request.get(path, { maxRedirects: 0 });
 		expect(response.status()).toBe(303);
-		expect(new URL(response.headers().location, response.url()).href).toBe(`${origin}/login`);
+		expect(new URL(response.headers().location, response.url()).href).toBe(
+			path === '/settings' ? `${origin}/login` : origin + '/'
+		);
 	}
 	const data = await request.get('/math/__data.json');
 	expect(await data.text()).not.toContain('Alex');
@@ -169,8 +176,8 @@ test('parent destructive actions require explicit confirmation before any reques
 	);
 	await page.getByRole('button', { name: 'System Status', exact: true }).click();
 	await dismiss(
-		page.getByRole('button', { name: 'Delete story and image' }).first(),
-		/story cannot be recovered/
+		page.getByRole('button', { name: 'Delete story' }).first(),
+		/illustration will stay in the image library/
 	);
 });
 
@@ -340,7 +347,19 @@ test('JSON APIs reject cross-origin, missing-origin, malformed and oversized req
 test('locking parent settings removes the admin session and preserves child-device access', async ({
 	page
 }) => {
-	await page.goto('/login');
+	await page.goto('/');
+	await expect(
+		page.getByRole('heading', { name: 'What would you like to explore?' })
+	).toBeVisible();
+	await expect(page.locator('input[type=password]')).toHaveCount(0);
+	await page
+		.getByRole('navigation')
+		.getByRole('link', { name: /Settings/ })
+		.click();
+	await expect(page).toHaveURL(/\/login$/);
+	await page.getByLabel('Password', { exact: true }).fill('wrong');
+	await page.getByRole('button', { name: 'Login' }).click();
+	await expect(page.getByRole('alert')).toContainText('Invalid password');
 	await page.getByLabel('Password', { exact: true }).fill('math-browser-test-password');
 	await page.getByRole('button', { name: 'Login', exact: true }).click();
 	await expect(page).toHaveURL(/\/settings$/);
@@ -402,4 +421,30 @@ test('a lost practice response is retried with the same receipt after reloading'
 		)
 		.toBe(0);
 	await expect(page.getByRole('button', { name: 'Retry saving', exact: true })).toHaveCount(0);
+});
+
+test('guest practice works without requesting private APIs', async ({ page }) => {
+	const calls: string[] = [];
+	page.on('request', (request) => {
+		if (new URL(request.url()).pathname.startsWith('/api/')) calls.push(request.url());
+	});
+	for (const path of ['/math', '/spelling', '/games/space-math']) {
+		await page.goto(path);
+		await page.getByRole('button', { name: 'Grade 1', exact: true }).click();
+		if (path === '/spelling') await expect(page.getByPlaceholder('Spell it here...')).toBeVisible();
+		else if (path === '/games/space-math')
+			await page.getByRole('group', { name: 'Answer choices' }).getByRole('button').first().click();
+		else {
+			const input = page.getByLabel('Your answer');
+			const choice = page.getByRole('button', { name: /^\d+:\d+/ }).first();
+			await expect(input.or(choice)).toBeVisible();
+			if (await choice.isVisible()) {
+				await choice.click();
+				continue;
+			}
+			await input.fill('5');
+			await page.getByRole('button', { name: 'Check', exact: true }).click();
+		}
+	}
+	expect(calls).toEqual([]);
 });

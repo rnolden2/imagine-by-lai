@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { error, type RequestEvent } from '@sveltejs/kit';
-import { getSupabase } from './db';
+import { getDatabase } from './db';
 import { requireChild } from './games/authorization';
 import { hash, limit } from './games/common';
 
@@ -19,7 +19,7 @@ export async function recordPractice(
 		error(409, 'This practice result has expired. Start a new practice session.');
 	const scope = await requireChild(event, payload.child_id);
 	await limit(`app:practice:${scope.deviceId ?? 'parent'}`, 120, 60);
-	const db = await getSupabase();
+	const db = await getDatabase();
 	const result = await db.rpc('app_record_practice', {
 		p_id: receipt.eventId,
 		p_child: payload.child_id,

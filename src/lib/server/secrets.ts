@@ -13,10 +13,6 @@ export const ADMIN_PASSWORD = env.ADMIN_PASSWORD ?? '';
 
 const OPENAI_API_KEY_SECRET_NAME = env.OPENAI_API_KEY_SECRET_NAME ?? 'openAI_api_key';
 const GEMINI_API_KEY_SECRET_NAME = env.GEMINI_API_KEY_SECRET_NAME ?? 'gemini_api';
-const SUPABASE_URL_SECRET_NAME = env.SUPABASE_URL_SECRET_NAME ?? 'supabase_url';
-const SUPABASE_SERVICE_ROLE_KEY_SECRET_NAME =
-	env.SUPABASE_SERVICE_ROLE_KEY_SECRET_NAME ?? 'SUPABASE_SERVICE_ROLE_KEY';
-
 async function getSecretValue(secretName: string): Promise<string> {
 	const cached = secretCache.get(secretName);
 	if (cached) return cached;
@@ -64,15 +60,4 @@ export async function getOpenAIApiKey(): Promise<string> {
 
 export async function getGeminiApiKey(): Promise<string> {
 	return getConfiguredSecret(env.GEMINI_API_KEY, GEMINI_API_KEY_SECRET_NAME);
-}
-
-export async function getSupabaseUrl(): Promise<string> {
-	return getConfiguredSecret(env.SUPABASE_URL ?? env.PUBLIC_SUPABASE_URL, SUPABASE_URL_SECRET_NAME);
-}
-
-export async function getSupabaseServiceRoleKey(): Promise<string> {
-	const directServerKey = env.SUPABASE_SERVICE_ROLE_KEY ?? env.SUPABASE_SECRET_KEY;
-	if (directServerKey) return directServerKey;
-
-	return getConfiguredSecret(undefined, SUPABASE_SERVICE_ROLE_KEY_SECRET_NAME);
 }

@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { error, type RequestEvent } from '@sveltejs/kit';
-import { getSupabase } from '#lib/server/db';
+import { getDatabase } from '#lib/server/db';
 import { generateStoryImage, generateStoryText, type AIProvider } from '#lib/server/ai';
 import {
 	downloadStoryImageObject,
@@ -86,7 +86,7 @@ class StoryDatabaseUnavailable extends Error {}
 class StoryStorageFailure extends Error {}
 
 async function rpc<T>(name: string, args: Record<string, unknown>): Promise<T> {
-	const db = await getSupabase();
+	const db = await getDatabase();
 	const result = await db.rpc(name, args);
 	if (result.error) {
 		const detail = String(result.error.message ?? '');
@@ -160,7 +160,7 @@ export async function recoverStoryJob(event: RequestEvent, key: string) {
 	if (!z.string().uuid().safeParse(key).success) throw new StoryJobError('INVALID_STORY_REQUEST');
 	const scope = await access(event);
 	const actor = scope.deviceId ?? 'parent';
-	const db = await getSupabase();
+	const db = await getDatabase();
 	const receipt = await db
 		.from('app_story_requests')
 		.select('id')
@@ -177,7 +177,7 @@ export async function recoverStoryJob(event: RequestEvent, key: string) {
 
 export async function dispatchStoryOutbox(jobId?: string) {
 	requireWorkerConfig();
-	const db = await getSupabase();
+	const db = await getDatabase();
 	let query = db
 		.from('app_story_outbox')
 		.select('id,job_id,payload,next_attempt_at')
@@ -335,7 +335,7 @@ export async function runStoryJob(jobId: string) {
 export async function authorizeStoryJob(event: RequestEvent, jobId: string) {
 	if (!z.string().uuid().safeParse(jobId).success) error(404, 'Job not found.');
 	const scope = await access(event);
-	const db = await getSupabase();
+	const db = await getDatabase();
 	let query = db
 		.from('app_story_jobs')
 		.select(

@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { rpc } from '#lib/server/games/common';
 import { saveMathSettings, clearMathStats } from '#lib/server/math-settings';
-import { getSupabase, getSupabaseErrorMessage, throwSupabaseError } from '#lib/server/db';
+import { getDatabase, getDatabaseErrorMessage, throwFirestoreError } from '#lib/server/db';
 import { fail, isRedirect, redirect, error as kitError } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';
 import type {
@@ -85,7 +85,7 @@ export const load: PageServerLoad = async (event) => {
 	let catalogCountsResult;
 
 	try {
-		const supabase = await getSupabase();
+		const database = await getDatabase();
 		[
 			usersResult,
 			lessonsResult,
@@ -96,23 +96,23 @@ export const load: PageServerLoad = async (event) => {
 			spellingWordsResult,
 			catalogCountsResult
 		] = await Promise.all([
-			supabase
+			database
 				.from('child_profiles')
 				.select('id,name,grade,gender,character_description,story_themes,story_length_minutes')
 				.order('name', { ascending: true }),
-			supabase
+			database
 				.from('lessons')
 				.select('id,lesson')
 				.order('lesson', { ascending: true })
 				.range((lessonPage - 1) * listPageSize, lessonPage * listPageSize),
-			supabase
+			database
 				.from('stories')
 				.select('id,prompt,image_url,image_object_name,child_id,created_at')
 				.or('image_object_name.not.is.null,and(image_url.not.is.null,image_url.neq.)')
 				.order('created_at', { ascending: false })
 				.order('id', { ascending: false })
 				.range((storyAdminPage - 1) * storyPageSize, storyAdminPage * storyPageSize),
-			supabase
+			database
 				.from('stories')
 				.select('id,prompt,image_url,image_object_name,child_id,created_at')
 				.is('image_object_name', null)
@@ -120,18 +120,18 @@ export const load: PageServerLoad = async (event) => {
 				.order('created_at', { ascending: false })
 				.order('id', { ascending: false })
 				.range((missingStoryPage - 1) * storyPageSize, missingStoryPage * storyPageSize),
-			supabase
+			database
 				.from('math_settings')
 				.select('id,child_id,operations,config,updated_at')
 				.order('child_id', { ascending: true }),
-			supabase.rpc('app_practice_summaries'),
-			supabase
+			database.rpc('app_practice_summaries'),
+			database
 				.from('spelling_words')
 				.select('id,word,grade')
 				.order('grade', { ascending: true })
 				.order('word', { ascending: true })
 				.range((wordPage - 1) * listPageSize, wordPage * listPageSize),
-			supabase.rpc('app_admin_catalog_counts')
+			database.rpc('app_admin_catalog_counts')
 		]);
 
 		const namedResults = [
@@ -146,10 +146,10 @@ export const load: PageServerLoad = async (event) => {
 		] as const;
 
 		for (const [name, result] of namedResults) {
-			if (result.error) throwSupabaseError(`loading admin ${name}`, result.error);
+			if (result.error) throwFirestoreError(`loading admin ${name}`, result.error);
 		}
 	} catch (error) {
-		throw kitError(503, getSupabaseErrorMessage(error));
+		throw kitError(503, getDatabaseErrorMessage(error));
 	}
 
 	const storyRows = (storiesResult.data ?? []).slice(0, storyPageSize).map(mapStory);
@@ -157,8 +157,13 @@ export const load: PageServerLoad = async (event) => {
 	const missingStories = (storiesWithoutImagesResult.data ?? [])
 		.slice(0, storyPageSize)
 		.map(mapStory);
-	let availableImages: { url: string; objectName: string; name: string; timeCreated: string }[] =
-		[];
+	let availableImages: {
+		url: string;
+		objectName: string;
+		name: string;
+		prompt?: string;
+		timeCreated: string;
+	}[] = [];
 	let hasMoreAvailableImages = false;
 	let nextImagePageToken: string | null = null;
 	let gcsError: string | null = null;
@@ -179,13 +184,13 @@ export const load: PageServerLoad = async (event) => {
 				imagePageToken || undefined,
 				async (objects) => {
 					if (!objects.length) return new Set();
-					const db = await getSupabase();
+					const db = await getDatabase();
 					const references = await db
 						.from('stories')
 						.select('image_object_name')
 						.in('image_object_name', objects);
 					if (references.error)
-						throwSupabaseError('checking assigned story images', references.error);
+						throwFirestoreError('checking assigned story images', references.error);
 					return new Set(
 						(references.data ?? [])
 							.map((row) => row.image_object_name)
@@ -275,8 +280,8 @@ export const actions: Actions = {
 					'Use a name of 1–120 characters, a supported grade, and a 3, 5, 8, or 10-minute story length. Descriptions may contain up to 2,000 characters.'
 			});
 
-		const supabase = await getSupabase();
-		const { error } = await supabase.from('child_profiles').insert(parsed.data);
+		const database = await getDatabase();
+		const { error } = await database.from('child_profiles').insert(parsed.data);
 		if (error) throw error;
 
 		return { success: true };
@@ -291,8 +296,8 @@ export const actions: Actions = {
 			return fail(400, { message: 'Valid child profile fields are required.' });
 		}
 
-		const supabase = await getSupabase();
-		const { error } = await supabase.from('child_profiles').update(parsed.data).eq('id', id);
+		const database = await getDatabase();
+		const { error } = await database.from('child_profiles').update(parsed.data).eq('id', id);
 		if (error) throw error;
 
 		return { success: true };
@@ -302,8 +307,8 @@ export const actions: Actions = {
 		const data = await request.formData();
 		const id = parseId(data.get('id'));
 		if (!id) return fail(400, { message: 'Choose a valid child profile.' });
-		const supabase = await getSupabase();
-		const { error } = await supabase.from('child_profiles').delete().eq('id', id);
+		const database = await getDatabase();
+		const { error } = await database.from('child_profiles').delete().eq('id', id);
 		const maintenanceFailure = imageMaintenanceFailure(error);
 		if (maintenanceFailure) return maintenanceFailure;
 		if (error) throw error;
@@ -318,8 +323,8 @@ export const actions: Actions = {
 			return fail(400, { message: 'Use lesson text of 1–1,000 characters.' });
 		}
 
-		const supabase = await getSupabase();
-		const { error } = await supabase.from('lessons').upsert({ lesson }, { onConflict: 'lesson' });
+		const database = await getDatabase();
+		const { error } = await database.from('lessons').upsert({ lesson }, { onConflict: 'lesson' });
 		if (error) throw error;
 		return { success: true };
 	},
@@ -328,8 +333,8 @@ export const actions: Actions = {
 		const data = await request.formData();
 		const id = parseId(data.get('id'));
 		if (!id) return fail(400, { message: 'Choose a valid lesson.' });
-		const supabase = await getSupabase();
-		const { error } = await supabase.from('lessons').delete().eq('id', id);
+		const database = await getDatabase();
+		const { error } = await database.from('lessons').delete().eq('id', id);
 		if (error) throw error;
 		return { success: true };
 	},
@@ -342,8 +347,8 @@ export const actions: Actions = {
 			return fail(400, { message: 'Story ID is required.' });
 		}
 
-		const supabase = await getSupabase();
-		const { error } = await supabase.from('stories').delete().eq('id', storyId);
+		const database = await getDatabase();
+		const { error } = await database.from('stories').delete().eq('id', storyId);
 		const maintenanceFailure = imageMaintenanceFailure(error);
 		if (maintenanceFailure) return maintenanceFailure;
 		if (error) throw error;
@@ -370,8 +375,8 @@ export const actions: Actions = {
 		}
 		const deliveryUrl = await getSignedImageUrl(imageObjectName);
 
-		const supabase = await getSupabase();
-		const { error } = await supabase
+		const database = await getDatabase();
+		const { error } = await database
 			.from('stories')
 			.update({ image_url: deliveryUrl, image_object_name: imageObjectName })
 			.eq('id', storyId);
@@ -422,8 +427,8 @@ export const actions: Actions = {
 			return fail(400, { message: 'Use a word of 1–80 characters and a supported grade.' });
 		}
 
-		const supabase = await getSupabase();
-		const { data: existing, error: lookupError } = await supabase
+		const database = await getDatabase();
+		const { data: existing, error: lookupError } = await database
 			.from('spelling_words')
 			.select('id')
 			.eq('grade', grade)
@@ -432,7 +437,7 @@ export const actions: Actions = {
 		if (lookupError) throw lookupError;
 
 		if (!existing) {
-			const { error } = await supabase.from('spelling_words').insert({ word, grade });
+			const { error } = await database.from('spelling_words').insert({ word, grade });
 			if (error && error.code !== '23505') throw error;
 		}
 
@@ -443,8 +448,8 @@ export const actions: Actions = {
 		const data = await request.formData();
 		const id = parseId(data.get('id'));
 		if (!id) return fail(400, { message: 'Choose a valid spelling word.' });
-		const supabase = await getSupabase();
-		const { error } = await supabase.from('spelling_words').delete().eq('id', id);
+		const database = await getDatabase();
+		const { error } = await database.from('spelling_words').delete().eq('id', id);
 		if (error) throw error;
 		return { success: true };
 	},

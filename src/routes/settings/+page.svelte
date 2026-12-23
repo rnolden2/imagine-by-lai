@@ -69,6 +69,8 @@
 	let showCreateStoryModal = false;
 	let createStoryImageUrl: string | null = null;
 	let createStoryImageObjectName = '';
+	let recoveryPrompt = '';
+	let lastRecoveryImage = '';
 	let regeneratingStoryId: number | null = null;
 	let creatingStory = false;
 	let pendingStoryKey = '';
@@ -622,8 +624,8 @@
 				<div class="grid gap-4 md:grid-cols-4">
 					<div class="rounded-xl bg-white p-5 shadow">
 						<p class="text-sm font-bold text-slate-500">Connection</p>
-						<p class="text-xl font-black">Supabase</p>
-						<p class="text-xs text-slate-600">Postgres transaction pooler</p>
+						<p class="text-xl font-black">Firestore</p>
+						<p class="text-xs text-slate-600">hazel · Native mode</p>
 					</div>
 					<div class="rounded-xl bg-white p-5 shadow">
 						<p class="text-sm font-bold text-slate-500">Children</p>
@@ -748,6 +750,13 @@
 							on:click={() => {
 								createStoryImageUrl = selectedImageUrl;
 								createStoryImageObjectName = selectedImageObjectName;
+								if (lastRecoveryImage !== selectedImageObjectName) {
+									recoveryPrompt =
+										data.availableImages.find(
+											(image) => image.objectName === selectedImageObjectName
+										)?.prompt ?? '';
+									lastRecoveryImage = selectedImageObjectName;
+								}
 								showCreateStoryModal = true;
 							}}
 							class="rounded-lg bg-slate-900 px-4 py-2 font-black text-white disabled:opacity-40"
@@ -795,7 +804,7 @@
 										method="POST"
 										action="?/deleteStory"
 										use:enhance={confirmSubmission(
-											`Delete story #${story.id}? The story cannot be recovered, and its unused illustration will be scheduled for removal.`
+											`Delete story #${story.id}? The story text will be removed. Its illustration will stay in the image library.`
 										)}
 										class="mt-2"
 									>
@@ -804,7 +813,7 @@
 											type="submit"
 											class="rounded-lg border border-rose-200 px-3 py-2 text-sm font-black text-rose-700 hover:bg-rose-50"
 										>
-											Delete story and image
+											Delete story
 										</button>
 									</form>
 								</div>
@@ -870,7 +879,7 @@
 			aria-modal="true"
 			tabindex="-1"
 		>
-			<h2 class="mb-4 text-xl font-black text-slate-800">Create Story from Image</h2>
+			<h2 class="mb-4 text-xl font-black text-slate-800">Recover story from image</h2>
 			<img
 				src={createStoryImageUrl}
 				alt="Selected"
@@ -885,11 +894,16 @@
 				<input type="hidden" name="imageUrl" value={createStoryImageUrl} />
 				<input type="hidden" name="imageObjectName" value={createStoryImageObjectName} />
 				<input type="hidden" name="requestKey" value={data.storyJobRequestKeys.fromImage} />
+				<label for="recovery-prompt" class="block font-bold">Story prompt</label>
+				<p>Edit the idea before generating a new story. The original image stays unchanged.</p>
 				<textarea
 					name="prompt"
-					rows="3"
+					bind:value={recoveryPrompt}
+					id="recovery-prompt"
+					maxlength="4000"
+					rows="5"
 					class="w-full rounded-lg border-slate-300"
-					placeholder="Story idea"
+					placeholder="Who is in the picture? What happens next?"
 					required
 				></textarea>
 				<div class="flex justify-end gap-3">

@@ -10,6 +10,7 @@ describe('/+page.svelte', () => {
 			props: {
 				form: null,
 				data: {
+					guest: false,
 					user: undefined,
 					gameAvailability: { games: true, kitchen: true, generation: true },
 					users: [],
@@ -31,6 +32,7 @@ describe('/+page.svelte', () => {
 			props: {
 				form: null,
 				data: {
+					guest: false,
 					user: undefined,
 					gameAvailability: { games: true, kitchen: true, generation: true },
 					users: [],

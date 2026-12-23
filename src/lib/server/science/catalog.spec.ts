@@ -16,7 +16,7 @@ vi.mock('#lib/server/runtime-config', () => ({
 	}
 }));
 vi.mock('#lib/server/db', () => ({
-	getSupabase: async () => ({
+	getDatabase: async () => ({
 		from: () => ({
 			select: () => ({
 				in: () => ({
@@ -47,7 +47,7 @@ vi.mock('#lib/server/db', () => ({
 			})
 		})
 	}),
-	throwSupabaseError: () => {
+	throwFirestoreError: () => {
 		throw new Error('Database unavailable');
 	}
 }));

@@ -1,4 +1,4 @@
-import { getSupabase, getSupabaseErrorMessage, throwSupabaseError } from '#lib/server/db';
+import { getDatabase, getDatabaseErrorMessage, throwFirestoreError } from '#lib/server/db';
 import { error as kitError } from '@sveltejs/kit';
 import type { PageServerLoad } from './$types';
 import type { Story } from '#lib/types';
@@ -18,8 +18,8 @@ export const load: PageServerLoad = async (event) => {
 	let story: StoryPageRow | null = null;
 
 	try {
-		const supabase = await getSupabase();
-		const { data, error: storyError } = await supabase
+		const database = await getDatabase();
+		const { data, error: storyError } = await database
 			.from('stories')
 			.select('id,content,image_url,image_object_name,child_id')
 			.eq('id', storyId)
@@ -29,13 +29,13 @@ export const load: PageServerLoad = async (event) => {
 			if (storyError.code === 'PGRST116') {
 				throw kitError(404, 'Story not found');
 			}
-			throwSupabaseError('loading story', storyError);
+			throwFirestoreError('loading story', storyError);
 		}
 
 		story = data;
 	} catch (error) {
 		if (error && typeof error === 'object' && 'status' in error) throw error;
-		throw kitError(503, getSupabaseErrorMessage(error));
+		throw kitError(503, getDatabaseErrorMessage(error));
 	}
 
 	if (

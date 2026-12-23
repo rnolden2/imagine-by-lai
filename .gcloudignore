@@ -8,3 +8,24 @@
 !resources/
 !resources/**
 !cloudbuild.yaml
+
+# Web deployments do not need the native app or local tooling artifacts.
+/flutter_app/
+/.vscode/
+/.vitest/
+/.codex/
+/coverage/
+/playwright-report/
+**/.DS_Store
+
+# Never upload local credentials, including files beneath re-included assets.
+**/.env
+**/.env.*
+**/*service-account*.json
+src/lib/server/api-project.json
+
+# Runtime delivery uses the generated WebP variants, not source artwork.
+static/word-kitchen/*/master.png
+static/word-kitchen/*/provider-master.png
+
+archive/

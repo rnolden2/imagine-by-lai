@@ -7,6 +7,7 @@ import type { PageData } from './$types';
 vi.mock('#lib/math-settings-sync', () => ({ watchMathSettings: () => () => {} }));
 
 const data = {
+	guest: false,
 	user: undefined,
 	gameAvailability: { games: true, kitchen: true, generation: true },
 	users: [

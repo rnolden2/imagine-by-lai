@@ -1,9 +1,9 @@
-import { verifyAdminSession } from '#lib/server/admin-session';
+import { MIN_ADMIN_PASSWORD_LENGTH, verifyAdminSession } from '#lib/server/admin-session';
 import { ADMIN_PASSWORD } from '#lib/server/secrets';
 import { randomUUID } from 'node:crypto';
 import { authorizeRequest } from '#lib/server/application-security';
 import type { Handle, HandleServerError } from '@sveltejs/kit/hooks';
-import { SupabaseConnectionError } from '#lib/server/db';
+import { FirestoreConnectionError } from '#lib/server/db';
 
 export const handle: Handle = async ({ event, resolve }) => {
 	event.locals.requestId = randomUUID();
@@ -21,7 +21,10 @@ export const handle: Handle = async ({ event, resolve }) => {
 		'Cache-Control': 'private, no-store'
 	});
 	const session = event.cookies.get('session');
-	if (ADMIN_PASSWORD.length >= 12 && verifyAdminSession(session, ADMIN_PASSWORD)) {
+	if (
+		ADMIN_PASSWORD.length >= MIN_ADMIN_PASSWORD_LENGTH &&
+		verifyAdminSession(session, ADMIN_PASSWORD)
+	) {
 		event.locals.user = { isAdmin: true };
 	}
 
@@ -48,14 +51,14 @@ export const handleError: HandleServerError = ({ error, event, kind }) => {
 	console.error('request.failed', {
 		requestId: event.locals.requestId,
 		route: event.route.id,
-		status: error instanceof SupabaseConnectionError ? 503 : 500,
+		status: error instanceof FirestoreConnectionError ? 503 : 500,
 		kind,
-		code: error instanceof SupabaseConnectionError ? 'DATABASE_UNAVAILABLE' : 'SERVER_ERROR'
+		code: error instanceof FirestoreConnectionError ? 'DATABASE_UNAVAILABLE' : 'SERVER_ERROR'
 	});
-	if (error instanceof SupabaseConnectionError) {
+	if (error instanceof FirestoreConnectionError) {
 		return {
 			status: 503,
-			code: 'SUPABASE_CONNECTION',
+			code: 'FIRESTORE_CONNECTION',
 			title: 'Database connection problem',
 			message: error.publicMessage,
 			retryable: true,

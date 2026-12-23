@@ -9,7 +9,7 @@ const mocks = vi.hoisted(() => ({
 }));
 
 vi.mock('#lib/server/db', () => ({
-	getSupabase: async () => ({
+	getDatabase: async () => ({
 		from: () => ({
 			select: () => ({
 				in: () => ({

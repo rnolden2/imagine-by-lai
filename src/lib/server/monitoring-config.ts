@@ -116,7 +116,7 @@ resource.labels.location="${input.region}"`;
 			documentation: {
 				mimeType: 'text/markdown',
 				content:
-					'Inspect the safe readiness code, Secret Manager/runtime identity, worker configuration, and Supabase availability. The public response intentionally omits the cause.'
+					'Inspect the safe readiness code, Secret Manager/runtime identity, worker configuration, and Firestore availability. The public response intentionally omits the cause.'
 			},
 			conditions: [
 				{

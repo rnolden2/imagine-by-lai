@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import { error, type RequestEvent } from '@sveltejs/kit';
-import { getSupabase } from '#lib/server/db';
+import { getDatabase } from '#lib/server/db';
 import { z } from 'zod';
 export { readBody, requireOrigin } from '#lib/server/request';
 
@@ -10,7 +10,7 @@ export function requireParent(event: RequestEvent) {
 	if (!event.locals.user?.isAdmin) error(403, 'Parent access required.');
 }
 export async function rpc<T>(name: string, args: Record<string, unknown>): Promise<T> {
-	const db = await getSupabase();
+	const db = await getDatabase();
 	const result = await db.rpc(name, args);
 	if (result.error) {
 		const code = result.error.message;

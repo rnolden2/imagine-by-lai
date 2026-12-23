@@ -4,10 +4,13 @@
 	import { fade, scale, fly } from 'svelte/transition';
 	import { theme } from '#lib/stores';
 	import MilestoneAnimation from '#lib/components/MilestoneAnimation.svelte';
-	import { speak } from '#lib/tts';
+	import { browserSpeak, speak as cloudSpeak } from '#lib/tts';
 	import { savePracticeAttempt } from '#lib/practice-history';
 
 	export let data: PageData;
+	function speak(word: string) {
+		return data.guest ? browserSpeak(word) : cloudSpeak(word);
+	}
 
 	// ── User selection ───────────────────────────────────────────────
 	let selectedUser: (typeof data.users)[0] | null = null;
@@ -15,7 +18,7 @@
 
 	function selectUser(user: (typeof data.users)[0]) {
 		selectedUser = user;
-		$theme = user.gender === 'boy' ? 'theme-boy' : 'theme-girl';
+		if (!data.guest) $theme = user.gender === 'boy' ? 'theme-boy' : 'theme-girl';
 		sessionId = crypto.randomUUID();
 		initSession(user);
 	}
@@ -168,7 +171,7 @@
 	// ── Async log ────────────────────────────────────────────────────
 	let historyError = false;
 	function logAttempt(word: string, attemptsUsed: number, isCorrect: boolean) {
-		if (!selectedUser || !sessionId) return;
+		if (data.guest || !selectedUser || !sessionId) return;
 		void savePracticeAttempt('spelling', {
 			userId: selectedUser.id,
 			sessionId,
@@ -202,7 +205,9 @@
 	<!-- User selector -->
 	{#if data.users && data.users.length > 0}
 		<div class="mb-8 text-center">
-			<h1 class="mb-4 text-xl font-semibold">Who is spelling today?</h1>
+			<h1 class="mb-4 text-xl font-semibold">
+				{data.guest ? 'Choose a spelling grade' : 'Who is spelling today?'}
+			</h1>
 			<div class="flex flex-wrap justify-center gap-4">
 				{#each data.users as user (user.id)}
 					<button

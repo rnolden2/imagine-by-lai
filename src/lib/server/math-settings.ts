@@ -1,5 +1,5 @@
 import { fail, type Action } from '@sveltejs/kit';
-import { getSupabase, throwSupabaseError } from '#lib/server/db';
+import { getDatabase, throwFirestoreError } from '#lib/server/db';
 import { isOperation, NUMBER_RANGES, MINUTE_STEPS } from '#lib/math';
 
 export const saveMathSettings: Action = async ({ request, locals }) => {
@@ -20,16 +20,16 @@ export const saveMathSettings: Action = async ({ request, locals }) => {
 		return fail(400, { ...result, message: 'Choose a supported number range and clock interval.' });
 	}
 	try {
-		const supabase = await getSupabase();
-		const child = await supabase
+		const database = await getDatabase();
+		const child = await database
 			.from('child_profiles')
 			.select('id')
 			.eq('id', childId)
 			.maybeSingle();
-		if (child.error) throwSupabaseError('checking child profile', child.error);
+		if (child.error) throwFirestoreError('checking child profile', child.error);
 		if (!child.data)
 			return fail(404, { ...result, message: 'This child profile no longer exists.' });
-		const { error } = await supabase.from('math_settings').upsert(
+		const { error } = await database.from('math_settings').upsert(
 			{
 				child_id: childId,
 				operations: [...new Set(raw)],
@@ -43,7 +43,7 @@ export const saveMathSettings: Action = async ({ request, locals }) => {
 			},
 			{ onConflict: 'child_id' }
 		);
-		if (error) throwSupabaseError('saving math settings', error);
+		if (error) throwFirestoreError('saving math settings', error);
 		return {
 			...result,
 			success: true,
@@ -63,9 +63,9 @@ export const clearMathStats: Action = async ({ request, locals }) => {
 	if (!Number.isSafeInteger(childId) || childId <= 0)
 		return fail(400, { ...result, message: 'Choose a child whose history should be cleared.' });
 	try {
-		const supabase = await getSupabase();
-		const { error } = await supabase.from('math_attempts').delete().eq('child_id', childId);
-		if (error) throwSupabaseError('clearing math history', error);
+		const database = await getDatabase();
+		const { error } = await database.from('math_attempts').delete().eq('child_id', childId);
+		if (error) throwFirestoreError('clearing math history', error);
 		return { ...result, success: true, message: 'Math history cleared for this child.' };
 	} catch {
 		console.error('math.history.clear.failed', { requestId: locals.requestId });

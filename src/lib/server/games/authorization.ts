@@ -1,14 +1,14 @@
 import { randomBytes, randomUUID } from 'node:crypto';
 import { dev } from '$app/env';
 import { error, type RequestEvent } from '@sveltejs/kit';
-import { getSupabase } from '#lib/server/db';
+import { getDatabase } from '#lib/server/db';
 import { hash, checkResult, requireParent } from './common';
 
 const cookie = 'word_kitchen_device';
 export type AccessScope = { childIds: number[]; deviceId: string | null; parent: boolean };
 export async function authorizeDevice(event: RequestEvent, childIds: number[]) {
 	requireParent(event);
-	const db = await getSupabase();
+	const db = await getDatabase();
 	const children = checkResult(await db.from('child_profiles').select('id').in('id', childIds));
 	if (children?.length !== new Set(childIds).size) error(404, 'Child profile not found.');
 	const token = randomBytes(32).toString('base64url');
@@ -33,7 +33,7 @@ export async function authorizeDevice(event: RequestEvent, childIds: number[]) {
 export async function access(event: RequestEvent): Promise<AccessScope> {
 	if (event.locals.access) return event.locals.access;
 	if (event.locals.user?.isAdmin) {
-		const db = await getSupabase();
+		const db = await getDatabase();
 		const rows = checkResult(await db.from('child_profiles').select('id'));
 		return (event.locals.access = {
 			childIds: (rows ?? []).map((r) => Number(r.id)),
@@ -44,7 +44,7 @@ export async function access(event: RequestEvent): Promise<AccessScope> {
 	const token = event.cookies.get(cookie);
 	if (!token || !/^[A-Za-z0-9_-]{43}$/.test(token))
 		error(403, 'Ask a parent to unlock this device.');
-	const db = await getSupabase();
+	const db = await getDatabase();
 	const row = checkResult(
 		await db
 			.from('game_devices')

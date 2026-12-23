@@ -13,7 +13,7 @@ const mocks = vi.hoisted(() => ({
 }));
 
 vi.mock('#lib/server/db', () => ({
-	getSupabase: async () => ({ rpc: mocks.rpc })
+	getDatabase: async () => ({ rpc: mocks.rpc })
 }));
 vi.mock('#lib/server/ai', () => ({
 	generateStoryText: mocks.text,
@@ -81,6 +81,37 @@ beforeEach(() => {
 	mocks.access.mockResolvedValue({ parent: true, deviceId: null, childIds: [] });
 });
 afterEach(() => vi.restoreAllMocks());
+
+it('recovers text from the selected image and edited prompt without replacing the artwork', async () => {
+	const prompt = 'Let the fox sail home by moonlight';
+	const image = Buffer.from('existing illustration');
+	const recovery = job({
+		kind: 'from_image',
+		child_id: null,
+		input: { request: { prompt, source_object: imageObject }, profile: null, story: null }
+	});
+	mocks.rpc.mockResolvedValueOnce({ data: recovery, error: null });
+	mocks.rpc.mockResolvedValue({ data: true, error: null });
+	mocks.download.mockResolvedValue(image);
+	mocks.text.mockResolvedValue(sourceStory.content);
+
+	await runStoryJob(jobId);
+
+	expect(mocks.download).toHaveBeenCalledWith(imageObject);
+	expect(mocks.text).toHaveBeenCalledWith(
+		expect.stringContaining(prompt),
+		image,
+		expect.anything()
+	);
+	expect(mocks.rpc).toHaveBeenCalledWith('app_save_story_text', {
+		p_id: jobId,
+		p_token: 1,
+		p_content: sourceStory.content.trim(),
+		p_image_prompt: null
+	});
+	expect(mocks.image).not.toHaveBeenCalled();
+	expect(mocks.upload).not.toHaveBeenCalled();
+});
 
 it('reserves the selected provider before generating and saves validated text before image work', async () => {
 	const calls: string[] = [];

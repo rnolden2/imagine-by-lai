@@ -1,7 +1,7 @@
 import { createHash, randomUUID } from 'node:crypto';
 import { Storage } from '@google-cloud/storage';
 import sharp from 'sharp';
-import { getSupabase } from '#lib/server/db';
+import { getDatabase } from '#lib/server/db';
 import { GCS_BUCKET_NAME } from '#lib/server/secrets';
 import { checkResult, rpc } from './common';
 import type { Recipe } from '#lib/games/word-kitchen/contracts';
@@ -23,7 +23,7 @@ export type AssetManifest = Record<
 	}
 >;
 export async function deliveryManifest(recipe: Recipe): Promise<AssetManifest> {
-	const db = await getSupabase();
+	const db = await getDatabase();
 	const ids = recipe.assetRequirements.map((a) => a.assetRevisionId);
 	const variants = checkResult(
 		await db

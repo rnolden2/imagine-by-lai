@@ -16,7 +16,7 @@ vi.mock('#lib/server/secrets', () => ({
 	}
 }));
 vi.mock('#lib/server/worker', () => ({ hasWorkerConfig: mocks.worker }));
-vi.mock('#lib/server/db', () => ({ getSupabase: mocks.get }));
+vi.mock('#lib/server/db', () => ({ getDatabase: mocks.get }));
 
 beforeEach(() => {
 	vi.resetModules();
@@ -31,6 +31,7 @@ beforeEach(() => {
 });
 
 it('reports ready after one bounded database query', async () => {
+	mocks.adminPassword = 'abcd';
 	const { checkReadiness } = await import('./health');
 	await expect(checkReadiness()).resolves.toEqual({ ok: true });
 	expect(mocks.from).toHaveBeenCalledExactlyOnceWith('child_profiles');
@@ -51,7 +52,8 @@ it('coalesces concurrent checks and briefly caches success', async () => {
 });
 
 it.each([
-	['short administrator secret', () => (mocks.adminPassword = 'short'), 'ADMIN_CONFIG'],
+	['missing administrator secret', () => (mocks.adminPassword = ''), 'ADMIN_CONFIG'],
+	['short administrator secret', () => (mocks.adminPassword = 'abc'), 'ADMIN_CONFIG'],
 	['invalid provider selection', () => (mocks.env.AI_PROVIDER = 'invalid'), 'AI_CONFIG'],
 	['missing worker configuration', () => mocks.worker.mockReturnValue(false), 'WORKER_CONFIG']
 ])('fails closed for %s without querying the database', async (_name, configure, code) => {

@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import { error } from '@sveltejs/kit';
-import { getSupabase } from '#lib/server/db';
+import { getDatabase } from '#lib/server/db';
 import { validateRecipe } from '#lib/games/word-kitchen/contracts';
 import { checkResult, hash, rpc } from './common';
 import { learningContext } from './learning-context';
@@ -11,7 +11,7 @@ export async function reviseRecipe(
 	description: string,
 	definitions: Array<{ id: string; definition: string }>
 ) {
-	const db = await getSupabase();
+	const db = await getDatabase();
 	const source = checkResult(
 		await db
 			.from('game_recipe_revisions')

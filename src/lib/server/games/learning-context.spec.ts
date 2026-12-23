@@ -34,7 +34,7 @@ function query(table: string) {
 }
 
 vi.mock('#lib/server/db', () => ({
-	getSupabase: async () => ({ from: (table: string) => query(table) })
+	getDatabase: async () => ({ from: (table: string) => query(table) })
 }));
 
 import { learningContext } from './learning-context';

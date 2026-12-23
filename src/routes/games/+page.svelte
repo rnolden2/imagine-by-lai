@@ -23,7 +23,7 @@
 			</p>
 			<span class="font-bold text-cyan-200">Let’s explore →</span>
 		</a>
-		{#if data.gameAvailability.kitchen}<a
+		{#if !data.guest && data.gameAvailability.kitchen}<a
 				href={resolve('/games/word-kitchen')}
 				class="block max-w-xl rounded-3xl bg-amber-100 p-8 shadow-sm transition hover:-translate-y-1"
 				><span class="text-5xl" aria-hidden="true">🥣</span>

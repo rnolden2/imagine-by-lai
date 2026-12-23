@@ -1,5 +1,5 @@
 import { env } from '#lib/server/runtime-config';
-import { getSupabase, throwSupabaseError } from '#lib/server/db';
+import { getDatabase, throwFirestoreError } from '#lib/server/db';
 import { validateCatalog } from '#lib/science/contracts';
 import { starterCatalog } from '#lib/science/starter';
 import { isPublishable } from './integrity';
@@ -8,9 +8,9 @@ export async function loadScienceCatalog() {
 	if (!env.SCIENCE_CATALOG_SOURCE || env.SCIENCE_CATALOG_SOURCE === 'bundled')
 		return starterCatalog;
 	if (env.SCIENCE_CATALOG_SOURCE !== 'database') throw new Error('Invalid SCIENCE_CATALOG_SOURCE');
-	const db = await getSupabase();
+	const db = await getDatabase();
 	const definitions: unknown[] = [];
-	// Keyset pagination avoids Supabase's default cap without making later pages scan
+	// Keyset pagination avoids Firestore's default cap without making later pages scan
 	// every preceding row. The final page requests one extra row so the safety cap
 	// fails visibly instead of silently dropping published activities.
 	const pageSize = 500;
@@ -26,7 +26,7 @@ export async function loadScienceCatalog() {
 		const result = await query.limit(
 			pageNumber === maximum / pageSize - 1 ? pageSize + 1 : pageSize
 		);
-		if (result.error) throwSupabaseError('load science catalog', result.error);
+		if (result.error) throwFirestoreError('load science catalog', result.error);
 		const rows = result.data ?? [];
 		if (rows.length > pageSize) throw new Error('Science catalog exceeds 5,000 activities');
 		definitions.push(...rows.map((row) => row.definition));

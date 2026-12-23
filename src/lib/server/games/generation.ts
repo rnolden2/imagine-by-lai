@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { z } from 'zod';
 import { env } from '#lib/server/runtime-config';
 import { error } from '@sveltejs/kit';
-import { getSupabase } from '#lib/server/db';
+import { getDatabase } from '#lib/server/db';
 import { requireWorkerConfig } from '#lib/server/worker';
 import { requireKitchenGeneration } from '#lib/server/game-availability';
 import { generateGameImage, generateGamePlan } from '#lib/server/ai';
@@ -126,7 +126,7 @@ export const generationPolicy = {
 export async function enqueueGeneration(childId: number, favoriteId: string, key: string) {
 	requireKitchenGeneration();
 	requireWorkerConfig();
-	const db = await getSupabase();
+	const db = await getDatabase();
 	const favorite = checkResult(
 		await db
 			.from('game_favorite_foods')
@@ -195,7 +195,7 @@ async function reserve(job: Job, key: string, estimate: number) {
 	if (!fresh) throw new Error('UNCERTAIN_PROVIDER_RESULT');
 }
 export async function assetIdentity(conceptId: string, state = 'whole') {
-	const db = await getSupabase();
+	const db = await getDatabase();
 	const concept = checkResult(
 		await db.from('kitchen_concepts').select('id').eq('id', conceptId).maybeSingle(),
 		'asset_identity.concept'
@@ -232,7 +232,7 @@ export async function assetIdentity(conceptId: string, state = 'whole') {
 export const assetPrompt = (label: string, state = 'whole') =>
 	`One ${label}, state ${state}. A polished storybook cooking-game sprite for young children. Soft rounded illustrated forms, warm cream and teal palette with natural food colors, consistent three-quarter view, gentle upper-left lighting. Centered object fully within frame, 15 percent transparent padding. No text, logo, people, extra props, knife, fire, cast shadow, background or checkerboard. Real alpha transparency. Recognizable accurate silhouette. Isolated single object.`;
 async function registerPlan(job: Job, plan: Plan) {
-	const db = await getSupabase();
+	const db = await getDatabase();
 	const seen = new Set<string>();
 	for (const item of plan.ingredients) {
 		if (seen.has(item.canonicalId)) throw new Error('INVALID_PLAN');
@@ -332,7 +332,7 @@ export async function runGeneration(jobId: string) {
 	requireKitchenGeneration();
 	const job = await rpc<Job | null>('wk_claim_job', { p_id: jobId });
 	if (!job) return;
-	const db = await getSupabase();
+	const db = await getDatabase();
 	try {
 		const context = await learningContext(Number(job.child_id));
 		if (context.settings.revision !== job.input.settings.revision)

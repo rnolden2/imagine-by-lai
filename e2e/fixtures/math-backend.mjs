@@ -1,6 +1,9 @@
 // Preloaded only by playwright.math.config.ts. No production database is contacted.
-if (process.env.MATH_BROWSER_TEST !== '1')
-	throw new Error('Math fixture requires the test runner.');
+import { randomUUID } from 'node:crypto';
+if (!/^(127\.0\.0\.1|localhost):\d+$/.test(process.env.FIRESTORE_EMULATOR_HOST ?? ''))
+	throw Error('A local Firestore emulator is required.');
+process.env.IMAGINE_TEST_NAMESPACE = randomUUID();
+const { atomic } = await import('../../src/lib/server/db/store.ts');
 // Math and settings do not need the image bucket during these tests.
 process.env.GCS_BUCKET_NAME = '';
 const children = [
@@ -27,9 +30,7 @@ const settings = new Map(
 		}
 	])
 );
-const attempts = [];
-const receipts = new Map();
-const devices = [];
+
 const stories = [
 	{
 		id: 1,
@@ -49,139 +50,37 @@ const stories = [
 		image_url: null,
 		grade_level: 'K',
 		internal_provider_metadata: 'SENSITIVE_PROVIDER_SENTINEL'
+	},
+	{
+		// Firestore applies the admin "has an image" filter, so the story
+		// maintenance list needs one illustrated story.
+		id: 3,
+		child_id: 1,
+		prompt: 'Alex illustrated story',
+		content: 'Alex illustrated story text',
+		image_url: null,
+		image_object_name: 'imagine-by-lai/story-images/fixture.png',
+		grade_level: '1',
+		created_at: '2026-01-01T00:00:00Z',
+		internal_provider_metadata: 'SENSITIVE_PROVIDER_SENTINEL'
 	}
 ];
-const response = (value, status = 200) =>
-	new Response(JSON.stringify(value), { status, headers: { 'Content-Type': 'application/json' } });
-globalThis.fetch = async (input, init) => {
-	const request = new Request(input, init);
-	const url = new URL(request.url);
-	if (url.origin !== 'https://math-tests.supabase.co')
-		throw new Error(`Unexpected external request in math test: ${url.origin}`);
-	const table = url.pathname.split('/').pop();
-	if (request.method === 'POST' && table === 'wk_rate_limit') return response(true);
-	if (request.method === 'POST' && table === 'app_admin_catalog_counts')
-		return response({ storyCount: stories.length, lessonCount: 0, spellingWordCount: 0 });
-	if (request.method === 'POST' && table === 'app_practice_summaries') {
-		const sessions = new Map();
-		for (const row of attempts) {
-			const key = `${row.child_id}:${row.session_id}`;
-			const session = sessions.get(key) ?? {
-				child_id: row.child_id,
-				child_name: row.child_profiles.name,
-				session_id: row.session_id,
-				started_at: row.created_at,
-				total: 0,
-				correct: 0
-			};
-			session.total++;
-			if (row.is_correct) session.correct++;
-			if (row.created_at < session.started_at) session.started_at = row.created_at;
-			sessions.set(key, session);
-		}
-		return response({
-			mathStats: [...sessions.values()]
-				.sort((a, b) => b.started_at.localeCompare(a.started_at))
-				.slice(0, 100),
-			spellingStats: [],
-			mathAttemptCount: attempts.length,
-			spellingAttemptCount: 0
-		});
-	}
-	if (request.method === 'POST' && table === 'app_record_practice') {
-		const body = await request.json();
-		const previous = receipts.get(body.p_id);
-		if (previous && previous !== body.p_hash)
-			return response({ code: 'P0001', message: 'IDEMPOTENCY_CONFLICT' }, 409);
-		if (!previous) {
-			if (body.p_kind === 'math') {
-				attempts.push({
-					...body.p_payload,
-					created_at: new Date().toISOString(),
-					child_profiles: { name: children.find((child) => child.id === body.p_child)?.name }
-				});
-			}
-			receipts.set(body.p_id, body.p_hash);
-		}
-		return response(true);
-	}
-	if (request.method === 'GET') {
-		let rows =
-			table === 'child_profiles'
-				? children
-				: table === 'math_settings'
-					? [...settings.values()]
-					: table === 'math_attempts'
-						? attempts
-						: table === 'stories'
-							? stories
-							: table === 'game_devices'
-								? devices
-								: [];
-		for (const key of ['id', 'child_id', 'token_hash']) {
-			const filter = url.searchParams.get(key);
-			if (filter?.startsWith('eq.'))
-				rows = rows.filter((row) => String(row[key]) === filter.slice(3));
-			if (filter?.startsWith('in.')) {
-				const ids = filter.slice(4, -1).split(',').map(Number);
-				rows = rows.filter((row) => ids.includes(row[key]));
-			}
-		}
-		const sharedChildren = url.searchParams
-			.get('or')
-			?.match(/^\(child_id\.is\.null,child_id\.in\.\(([\d,]+)\)\)$/);
-		if (sharedChildren) {
-			const ids = sharedChildren[1].split(',').map(Number);
-			rows = rows.filter((row) => row.child_id === null || ids.includes(row.child_id));
-		}
-		const selection = url.searchParams.get('select');
-		if (selection && /^[a-z_]+(?:,[a-z_]+)*$/.test(selection)) {
-			const columns = selection.split(',');
-			rows = rows.map((row) =>
-				Object.fromEntries(
-					columns.filter((column) => column in row).map((column) => [column, row[column]])
-				)
-			);
-		}
-		if (request.headers.get('accept')?.includes('vnd.pgrst.object'))
-			return rows.length === 1
-				? response(rows[0])
-				: response({ code: 'PGRST116', details: 'The result contains 0 rows' }, 406);
-		return response(rows);
-	}
-	if (request.method === 'POST' && table === 'game_devices') {
-		const row = await request.json();
-		devices.push({ ...row, revoked_at: null });
-		return response(null, 201);
-	}
-	if (request.method === 'PATCH' && table === 'game_devices') {
-		const row = devices.find((device) => `eq.${device.id}` === url.searchParams.get('id'));
-		if (row) Object.assign(row, await request.json());
-		return response(null);
-	}
-	if (request.method === 'POST' && table === 'spelling_attempts') {
-		return response(null, 201);
-	}
-	if (request.method === 'POST' && table === 'math_settings') {
-		const row = await request.json();
-		if (row.child_id === 3)
-			return response({ code: '42501', message: 'Simulated database write failure' }, 403);
-		if (
-			url.searchParams.get('on_conflict') !== 'child_id' ||
-			!request.headers.get('prefer')?.includes('resolution=merge-duplicates')
-		)
-			throw new Error('Expected an upsert on child_id');
-		settings.set(row.child_id, { ...row, id: row.child_id });
-		return response([settings.get(row.child_id)], 201);
-	}
-	if (request.method === 'POST' && table === 'math_attempts') {
-		const row = await request.json();
-		attempts.push({
-			...row,
-			created_at: new Date().toISOString(),
-			child_profiles: { name: children.find((child) => child.id === row.child_id)?.name }
-		});
-		return response(null, 201);
-	}
-	throw new Error(`Unexpected math test request: ${request.method} ${url.pathname}`);
+
+await atomic(async (store) => {
+	for (const row of children) store.put('child_profiles', row);
+	for (const row of settings.values()) store.put('math_settings', row);
+	for (const row of stories) store.put('stories', row);
+});
+
+// Simulate a failed Firestore write only for the dedicated retry fixture.
+const { Transaction } = await import('@google-cloud/firestore');
+const set = Transaction.prototype.set;
+Transaction.prototype.set = function (ref, data, ...args) {
+	if (
+		process.env.MATH_BROWSER_TEST === '1' &&
+		ref.parent.id === 'math_settings' &&
+		data.child_id === 3
+	)
+		throw Error('Fixture write rejected');
+	return set.call(this, ref, data, ...args);
 };

@@ -8,7 +8,7 @@ Six stable colors identify physics, chemistry, biology, Earth/environment, space
 
 Parents can filter by subject, age, location, active time, adult involvement, words, and materials. Comma-separated material terms mean the activity **includes all those materials**, not that those are the only items needed. Every activity lists its complete supplies. The activity list is a keyboard-friendly alternative to the zoomable, pannable map.
 
-The graph uses responsive SVG lines and native HTML buttons, avoiding a new graphics dependency. The initial catalog is bundled so the page works before a database migration is deployed. The full catalog can instead load from Supabase server-side, with explicit pagination.
+The graph uses responsive SVG lines and native HTML buttons, avoiding a new graphics dependency. The initial catalog is bundled so the page works before a database migration is deployed. The full catalog can instead load from Firestore server-side, with explicit pagination.
 
 ## Catalog contracts
 
@@ -71,26 +71,11 @@ npm run science:catalog -- export
 
 Export creates `science-work/published.json` containing starters and valid reviewed records only. It is a distributable snapshot; `--file` on the catalog tool always refers to the **generated-records checkpoint**, not this combined export. Keep a backup of checkpoints and review history appropriate to your publishing workflow.
 
-## Supabase persistence
+## Firestore persistence
 
-Migration: `supabase/migrations/20261018224806_science_catalog.sql`.
-
-It adds subjects, concepts, experiments, and experiment/concept links, with foreign keys and lookup indexes. All four tables enable RLS, revoke client-role access, and allow the existing server role to manage data. No public write endpoint or privileged SQL function is added. No child-specific data is stored in this catalog.
-
-1. Apply the migration through your normal reviewed database migration process to the intended environment.
-2. Set `SCIENCE_DATABASE_URL` to that environment's PostgreSQL connection URL, with TLS configured for remote access. This is used only by the CLI importer; it is not a browser variable.
-3. Preview, then import:
-
-```sh
-npm run science:catalog -- import
-npm run science:catalog -- import --run
-```
-
-The importer uses a transaction and is repeatable. It imports the 148 starters plus valid reviewed additions, synchronizes concept edges, excludes drafts, and refuses to replace different already-reviewed content. It never applies migrations itself. Authentication failures, missing tables, invalid records, or conflicts roll back the whole import.
-
-4. Set `SCIENCE_CATALOG_SOURCE=database` for the SvelteKit server and restart/deploy it. It uses the existing server-side Supabase credentials. An unset value or `bundled` uses the 148 starters. Invalid mode values and database errors fail visibly; the app does not silently substitute the bundled catalog in database mode.
-
-Local implementation does not apply migrations or deploy changes to the hosted application automatically.
+Preview with `npm run science:catalog -- import`. Add `--run` to write the
+validated records to hazel. Set `SCIENCE_CATALOG_SOURCE=database` after import.
+The bundled catalog remains the default.
 
 ## Validation
 
@@ -101,6 +86,6 @@ npm run build
 npm run test:e2e:science
 ```
 
-The script tests use mocked generation and embedded PostgreSQL; they make no paid AI calls or live database writes. Browser tests run the built app with fake environment settings and bundled catalog mode, and block external browser requests. Set `PLAYWRIGHT_CHANNEL=chrome` to use installed Chrome when needed.
+The script tests use mocked generation; they make no paid AI calls or live database writes. Browser tests run the built app with fake environment settings and bundled catalog mode, and block external browser requests. Set `PLAYWRIGHT_CHANNEL=chrome` to use installed Chrome when needed.
 
 The 1,000-node layout fixture checks geometry/determinism, not real-device frame rates. Test a representative full catalog on your target tablets before increasing publication volume. Starter references are included where verified; the catalog has no independent reviewer. Add further sources and review through an editorial process when required.

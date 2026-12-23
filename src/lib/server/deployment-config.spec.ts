@@ -111,35 +111,37 @@ describe('production deployment configuration', () => {
 		expect(workflow).toContain('http://127.0.0.1:3000/health/live');
 	});
 
-	it('deploys an immutable candidate without changing production traffic', () => {
+	it('publishes the immutable web revision after verification and deployment', () => {
 		const quality = cloudbuild.indexOf("id: 'repository-quality'");
 		const serverTests = cloudbuild.indexOf("id: 'isolated-server-verification'");
 		const build = cloudbuild.indexOf("id: 'build-image'");
 		const push = cloudbuild.indexOf("id: 'push-image'");
-		const deploy = cloudbuild.indexOf("id: 'deploy-zero-traffic-candidate'");
+		const deploy = cloudbuild.indexOf("id: 'deploy-web'");
+		const publish = cloudbuild.indexOf("id: 'publish-web'");
 		expect(quality).toBeGreaterThanOrEqual(0);
 		expect(quality).toBeLessThan(serverTests);
 		expect(serverTests).toBeLessThan(build);
 		expect(build).toBeLessThan(push);
 		expect(push).toBeLessThan(deploy);
-		const image =
-			'${_REGION}-docker.pkg.dev/$PROJECT_ID/${_ARTIFACT_REPOSITORY}/imagine-by-lai:$BUILD_ID';
+		expect(deploy).toBeLessThan(publish);
+		const image = 'gcr.io/$PROJECT_ID/${_ARTIFACT_REPOSITORY}:$BUILD_ID';
 		expect(cloudbuild.split(image)).toHaveLength(5);
-		expect(cloudbuild).not.toContain('gcr.io/$PROJECT_ID');
+		expect(cloudbuild).not.toContain('-docker.pkg.dev/');
 		expect(cloudbuild).toContain("_ARTIFACT_REPOSITORY: 'imagine-by-lai'");
-		expect(cloudbuild).toContain("- '--no-traffic'");
-		expect(cloudbuild).toContain("- '--tag=${_CANDIDATE_TAG}'");
+		expect(cloudbuild).not.toContain('--no-traffic');
+		expect(cloudbuild).toContain("- '--revision-suffix=build-$BUILD_ID'");
+		expect(cloudbuild).toContain("- '--to-revisions=${_SERVICE_NAME}-build-$BUILD_ID=100'");
 		expect(cloudbuild).toContain("- '--remove-env-vars=ORIGIN'");
 		expect(cloudbuild).toContain('startup-probe=httpGet.path=/health/ready');
 		expect(cloudbuild).toContain('liveness-probe=httpGet.path=/health/live');
-		expect(cloudbuild).not.toContain('update-traffic');
+		expect(cloudbuild).toContain('update-traffic');
 	});
 
-	it('uses an explicit regional Artifact Registry repository across deployment paths', () => {
-		const image = 'us-central1-docker.pkg.dev/api-project-371618/imagine-by-lai/imagine-by-lai';
+	it('uses the Artifact Registry gcr.io image across deployment paths', () => {
+		const image = 'gcr.io/api-project-371618/imagine-by-lai';
 		expect(skaffold).toContain(`image: ${image}`);
 		expect(cloudRunService).toContain(`image: ${image}`);
-		expect(deploymentReadme).toContain('artifacts repositories create imagine-by-lai');
+		expect(deploymentReadme).toContain('artifacts repositories describe gcr.io --location=us');
 		expect(deploymentReadme).toContain('roles/artifactregistry.writer');
 		expect(deploymentReadme).toContain('roles/artifactregistry.reader');
 	});
@@ -149,9 +151,9 @@ describe('production deployment configuration', () => {
 			'recovery point objectives (RPOs)',
 			'recovery time objectives (RTOs)',
 			'the destination can receive production traffic',
-			"'pg_cron', 'pg_net', 'http', 'wrappers', 'vault'",
-			"('app_story_provider_attempts')",
-			"('game_cost_reservations')",
+			'imagine_by_lai/v1',
+			'app_story_provider_attempts',
+			'game_cost_reservations',
 			'Image-storage rehearsal',
 			'database recovery does not restore the private Google Cloud Storage bucket',
 			'no external job or production integration ran from the target'

@@ -39,7 +39,7 @@ export default defineConfig({
 		})
 	],
 	test: {
-		// Embedded Postgres suites are memory-heavy; bound parallel workers in CI.
+		// Bound parallel workers in CI.
 		maxWorkers: 4,
 		expect: { requireAssertions: true },
 		projects: [

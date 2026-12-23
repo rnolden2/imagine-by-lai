@@ -83,6 +83,7 @@ test('adding a mode preserves the existing selection after save and reload', asy
 	await form.getByRole('checkbox', { name: 'fractions', exact: true }).check();
 	await form.getByRole('checkbox', { name: 'time', exact: true }).check();
 	await form.getByRole('button', { name: 'Save Math', exact: true }).click();
+	await expect(form.getByRole('button', { name: 'Save Math', exact: true })).toBeEnabled();
 	await expect(page.getByRole('status')).toContainText('Math settings saved.');
 	await openSettings(page);
 	for (const operation of ['addition', 'fractions', 'time'])

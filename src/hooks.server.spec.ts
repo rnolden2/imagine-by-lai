@@ -1,11 +1,21 @@
 import { afterEach, expect, it, vi } from 'vitest';
 import type { RequestEvent } from '@sveltejs/kit';
-import { SupabaseConnectionError } from '#lib/server/db/errors';
+import { FirestoreConnectionError } from '#lib/server/db/errors';
 
-vi.mock('#lib/server/secrets', () => ({ ADMIN_PASSWORD: 'fixture-password' }));
+vi.mock('#lib/server/secrets', () => ({ ADMIN_PASSWORD: '4567' }));
 vi.mock('#lib/server/application-security', () => ({ authorizeRequest: vi.fn() }));
 vi.mock('#lib/server/db', async () => import('#lib/server/db/errors'));
-import { handleError } from './hooks.server';
+import { handle, handleError } from './hooks.server';
+import { createAdminSession } from '#lib/server/admin-session';
+it('recognizes a session issued with a four-character parent password', async () => {
+	const e = {
+		locals: {},
+		setHeaders: vi.fn(),
+		cookies: { get: () => createAdminSession('4567') }
+	} as unknown as RequestEvent;
+	await handle({ event: e, resolve: vi.fn().mockResolvedValue(new Response()) });
+	expect(e.locals.user?.isAdmin).toBe(true);
+});
 
 const event = {
 	locals: { requestId: 'fixture-request' },
@@ -58,10 +68,10 @@ it('reports database unavailability as retryable HTTP 503 without exposing its c
 	const log = vi.spyOn(console, 'error').mockImplementation(() => {});
 	const result = await handleError({
 		kind: 'unknown',
-		error: new SupabaseConnectionError('private database detail'),
+		error: new FirestoreConnectionError('private database detail'),
 		event
 	});
-	expect(result).toMatchObject({ status: 503, code: 'SUPABASE_CONNECTION', retryable: true });
+	expect(result).toMatchObject({ status: 503, code: 'FIRESTORE_CONNECTION', retryable: true });
 	expect(log).toHaveBeenCalledWith(
 		'request.failed',
 		expect.objectContaining({ status: 503, code: 'DATABASE_UNAVAILABLE' })

@@ -6,7 +6,7 @@
 	import { generateProblem, resolveMathSettings, type Settings, type Problem } from '#lib/math';
 	import { fade, scale } from 'svelte/transition';
 	import { theme } from '#lib/stores';
-	import { speak } from '#lib/tts';
+	import { browserSpeak, speak } from '#lib/tts';
 	import MilestoneAnimation from '#lib/components/MilestoneAnimation.svelte';
 
 	export let data: PageData;
@@ -27,12 +27,13 @@
 	let focusTimer: ReturnType<typeof setTimeout> | null = null;
 	let historyError = false;
 	let settingsError = false;
-	onMount(() =>
-		watchMathSettings(
+	onMount(() => {
+		if (data.guest) return;
+		return watchMathSettings(
 			(mathSettings) => (data = { ...data, mathSettings }),
 			(failed) => (settingsError = failed)
-		)
-	);
+		);
+	});
 	onDestroy(() => {
 		if (feedbackTimer) clearTimeout(feedbackTimer);
 		if (focusTimer) clearTimeout(focusTimer);
@@ -53,7 +54,7 @@
 
 	function selectUser(user: (typeof data.users)[0]) {
 		selectedUser = user;
-		$theme = user.gender === 'boy' ? 'theme-boy' : 'theme-girl';
+		if (!data.guest) $theme = user.gender === 'boy' ? 'theme-boy' : 'theme-girl';
 		currentSettings = resolveSettings(user.id, user.grade);
 		startSession();
 	}
@@ -117,7 +118,7 @@
 			feedback = 'wrong';
 		}
 
-		if (selectedUser && sessionId) {
+		if (!data.guest && selectedUser && sessionId) {
 			const attemptSession = sessionId;
 			savePracticeAttempt('math', {
 				childId: selectedUser.id,
@@ -253,7 +254,7 @@
 					<div class="text-center">
 						<button
 							type="button"
-							on:click={() => speak(String(recognitionNumber))}
+							on:click={() => (data.guest ? browserSpeak : speak)(String(recognitionNumber))}
 							class="mt-2 rounded-full bg-slate-800 px-5 py-3 font-bold text-white"
 						>
 							Hear it
@@ -333,7 +334,9 @@
 				{/if}
 			</div>
 		{:else}
-			<div class="mt-12 text-center text-2xl font-black text-slate-600">Pick a child to start.</div>
+			<div class="mt-12 text-center text-2xl font-black text-slate-600">
+				{data.guest ? 'Pick a grade to start.' : 'Pick a child to start.'}
+			</div>
 		{/if}
 	</section>
 </div>

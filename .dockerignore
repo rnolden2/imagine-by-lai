@@ -22,7 +22,13 @@ src/lib/server/api-project.json
 .codex
 test-results
 playwright-report
+flutter_app
+.vitest
+coverage
+**/.DS_Store
 # Word Kitchen masters are retained for deterministic asset regeneration. Runtime
 # delivery uses the bounded WebP variants recorded in the asset manifest.
 static/word-kitchen/*/master.png
 static/word-kitchen/*/provider-master.png
+
+archive/

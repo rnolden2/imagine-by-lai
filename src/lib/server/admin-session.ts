@@ -1,5 +1,6 @@
 import { createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
 
+export const MIN_ADMIN_PASSWORD_LENGTH = 4;
 export const ADMIN_SESSION_SECONDS = 8 * 60 * 60;
 function sign(value: string, secret: string) {
 	return createHmac('sha256', secret).update(`admin-session:${value}`).digest('base64url');

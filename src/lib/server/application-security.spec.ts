@@ -7,7 +7,7 @@ const mocks = vi.hoisted(() => ({
 	from: vi.fn(),
 	row: null as Record<string, unknown> | null
 }));
-vi.mock('#lib/server/db', () => ({ getSupabase: mocks.get }));
+vi.mock('#lib/server/db', () => ({ getDatabase: mocks.get }));
 import { authorizeRequest } from './application-security';
 import { access, requireChild } from './games/authorization';
 
@@ -44,12 +44,26 @@ beforeEach(() => {
 	mocks.get.mockResolvedValue({ from: mocks.from });
 	mocks.from.mockReturnValue(query);
 });
-it.each(['/', '/math', '/spelling', '/story/[id]', '/games/space-math', '/new-private-route'])(
+it.each(['/', '/math', '/spelling', '/games/space-math', '/games'])(
+	'serves %s in guest mode',
+	async (route) => {
+		const e = event(route);
+		await authorizeRequest(e);
+		expect(e.locals.guest).toBe(true);
+		expect(mocks.get).not.toHaveBeenCalled();
+	}
+);
+it('keeps guest story actions private', async () => {
+	await expect(authorizeRequest(event('/', { method: 'POST' }))).rejects.toMatchObject({
+		status: 403
+	});
+});
+it.each(['/story/[id]', '/new-private-route'])(
 	'redirects anonymous page %s before querying data',
 	async (route) => {
 		await expect(authorizeRequest(event(route))).rejects.toMatchObject({
 			status: 303,
-			location: '/login'
+			location: '/'
 		});
 		expect(mocks.get).not.toHaveBeenCalled();
 	}
@@ -72,7 +86,7 @@ it('requires a parent session for settings APIs and actions', async () => {
 	expect(mocks.get).not.toHaveBeenCalled();
 });
 it('keeps non-personalized public routes available without the database', async () => {
-	for (const route of ['/science', '/games', '/login', '/health/live', '/health/ready'])
+	for (const route of ['/slt', '/science', '/games', '/login', '/health/live', '/health/ready'])
 		await expect(authorizeRequest(event(route))).resolves.toBeUndefined();
 	expect(mocks.get).not.toHaveBeenCalled();
 });
@@ -109,4 +123,18 @@ it('rechecks device revocation on the next request', async () => {
 it('fails closed when the authorization database is unavailable', async () => {
 	mocks.get.mockRejectedValue(new Error('unavailable'));
 	await expect(authorizeRequest(event('/math', { token }))).rejects.toThrow('unavailable');
+});
+it('requires origin for mobile login and keeps bootstrap private', async () => {
+	await expect(
+		authorizeRequest(event('/api/mobile/session', { method: 'POST' }))
+	).resolves.toBeUndefined();
+	await expect(
+		authorizeRequest(
+			event('/api/mobile/session', { method: 'POST', origin: 'https://evil.example' })
+		)
+	).rejects.toMatchObject({ status: 403 });
+	await expect(authorizeRequest(event('/api/mobile/bootstrap'))).rejects.toMatchObject({
+		status: 403
+	});
+	expect(mocks.get).not.toHaveBeenCalled();
 });

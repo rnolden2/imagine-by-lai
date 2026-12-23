@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { error as kitError, fail, isRedirect, redirect } from '@sveltejs/kit';
 import type { Actions, PageServerLoad } from './$types';
-import { getSupabase, getSupabaseErrorMessage, throwSupabaseError } from '#lib/server/db';
+import { getDatabase, getDatabaseErrorMessage, throwFirestoreError } from '#lib/server/db';
 import type { Story, User } from '#lib/types';
 import { deliverStoryImage } from '#lib/server/image-storage';
 import { access, requireChild } from '#lib/server/games/authorization';
@@ -21,6 +21,15 @@ type ProfileCard = Pick<
 >;
 
 export const load: PageServerLoad = async (event) => {
+	if (event.locals.guest)
+		return {
+			guest: true,
+			users: [],
+			stories: [],
+			storyPage: 1,
+			hasMoreStories: false,
+			storyRequestKey: ''
+		};
 	const scope = await access(event);
 	const storyPage = Number(event.url.searchParams.get('page') ?? '1');
 	if (!Number.isSafeInteger(storyPage) || storyPage < 1 || storyPage > 10000)
@@ -30,12 +39,12 @@ export const load: PageServerLoad = async (event) => {
 	let storiesResult: StoryCard[] | null = null;
 
 	try {
-		const supabase = await getSupabase();
-		let profiles = supabase
+		const database = await getDatabase();
+		let profiles = database
 			.from('child_profiles')
 			.select('id,name,grade,gender,character_description,story_themes')
 			.order('name', { ascending: true });
-		let library = supabase
+		let library = database
 			.from('stories')
 			.select('id,prompt,image_url,image_object_name,child_id,created_at')
 			.order('created_at', { ascending: false })
@@ -46,17 +55,18 @@ export const load: PageServerLoad = async (event) => {
 			library = library.or(`child_id.is.null,child_id.in.(${scope.childIds.join(',')})`);
 		}
 		const [usersResponse, storiesResponse] = await Promise.all([profiles, library]);
-		if (usersResponse.error) throwSupabaseError('loading child profiles', usersResponse.error);
-		if (storiesResponse.error) throwSupabaseError('loading stories', storiesResponse.error);
+		if (usersResponse.error) throwFirestoreError('loading child profiles', usersResponse.error);
+		if (storiesResponse.error) throwFirestoreError('loading stories', storiesResponse.error);
 		usersResult = usersResponse.data;
 		storiesResult = storiesResponse.data;
 	} catch (cause) {
-		throw kitError(503, getSupabaseErrorMessage(cause));
+		throw kitError(503, getDatabaseErrorMessage(cause));
 	}
 
 	const users = (usersResult ?? []).map((user) => ({ ...user, user_id: user.id }));
 	const stories = (storiesResult ?? []).map((story) => ({ ...story, user_id: story.child_id }));
 	return {
+		guest: false,
 		users,
 		stories: await Promise.all(stories.slice(0, pageSize).map(deliverStoryImage)),
 		storyPage,

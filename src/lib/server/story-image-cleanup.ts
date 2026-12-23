@@ -1,4 +1,4 @@
-import { getSupabase, throwSupabaseError } from './db';
+import { getDatabase, throwFirestoreError } from './db';
 import {
 	objectNameFromGcsUrl,
 	getStoryImageGeneration,
@@ -7,15 +7,15 @@ import {
 
 type Cleanup = { object_name: string; lease_token: number; generation: string | null };
 async function call<T>(name: string, args: Record<string, unknown> = {}): Promise<T> {
-	const db = await getSupabase();
+	const db = await getDatabase();
 	const result = await db.rpc(name, args);
-	if (result.error) throwSupabaseError(name, result.error);
+	if (result.error) throwFirestoreError(name, result.error);
 	return result.data as T;
 }
 
 /** Normalize a bounded batch without replacing concurrent edits or trusting arbitrary hosts. */
 export async function normalizeLegacyStoryImages() {
-	const db = await getSupabase();
+	const db = await getDatabase();
 	const result = await db
 		.from('stories')
 		.select('id,image_url')
@@ -24,7 +24,7 @@ export async function normalizeLegacyStoryImages() {
 		.neq('image_url', '')
 		.order('id')
 		.limit(100);
-	if (result.error) throwSupabaseError('finding legacy story images', result.error);
+	if (result.error) throwFirestoreError('finding legacy story images', result.error);
 	let unresolved = 0;
 	for (const story of result.data ?? []) {
 		const object = objectNameFromGcsUrl(story.image_url);
@@ -38,7 +38,7 @@ export async function normalizeLegacyStoryImages() {
 			.eq('id', story.id)
 			.eq('image_url', story.image_url)
 			.is('image_object_name', null);
-		if (updated.error) throwSupabaseError('normalizing a legacy story image', updated.error);
+		if (updated.error) throwFirestoreError('normalizing a legacy story image', updated.error);
 	}
 	if (unresolved) console.error('story.image.legacy.unresolved', { count: unresolved });
 }

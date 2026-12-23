@@ -9,12 +9,15 @@ node_modules
 /.svelte-kit
 /build
 
+
 # OS
 .DS_Store
 Thumbs.db
 
 # Env
 .env.local
+**/.env.*
+!**/.env.example
 .envrc
 # .envdo 
 # Vite
@@ -23,48 +26,41 @@ vite.config.ts.timestamp-*
 imagine.db
 imagine.db-shm
 imagine.db-wal
-static/robots.txt
+.vitest/
 
-# Code Resources
+# Local editor and agent resources
 .vscode/
 .agents/
 .claude
 .claude/settings.local.json
 
-# Documentation
-docs/
-resources/
+# Local credential material
 src/lib/server/api-project.json
 
 skills-lock.json
 
-
-skaffold.yaml
-
 # Static Assets
-static/
-
-# Supabase
-supabase/
-cloudbuild.yaml
-
+/static/
+resources/
 # Local Environment
 .env
-
+scripts/
 # Share only the non-secret workspace cloud configuration.
-!/.vscode/
-/.vscode/*
-!/.vscode/settings.json
-!/.vscode/tasks.json
+
 .direnv/
-!/supabase/
-/supabase/*
 
 
 # Cloud Build
 deploy/
-scripts/
+deploy/*
 
-# Science catalog source and tools; generated drafts stay local.
-/scripts/*
 
+/archive/local/
+# This backup includes files excluded above.
+/archive/pre-firestore.zip
+/docs
+
+
+cloudbuild.yaml
+skaffold.yaml
+src/env.ts

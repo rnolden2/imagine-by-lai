@@ -27,13 +27,12 @@ export default defineConfig({
 		timeout: 120_000,
 		reuseExistingServer: false,
 		env: {
+			FIRESTORE_EMULATOR_HOST: process.env.FIRESTORE_EMULATOR_HOST || '127.0.0.1:8798',
 			MATH_BROWSER_TEST: '1',
 			HOST: 'localhost',
 			PORT: '4175',
 			PROTOCOL_HEADER: 'x-forwarded-proto',
 			ADMIN_PASSWORD: 'math-browser-test-password',
-			SUPABASE_URL: 'https://math-tests.supabase.co',
-			SUPABASE_SERVICE_ROLE_KEY: 'math-browser-test-server-key-never-use-in-production',
 			GCS_BUCKET_NAME: 'math-tests-unused-bucket'
 		}
 	}

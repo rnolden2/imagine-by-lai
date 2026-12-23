@@ -20,11 +20,11 @@ function event(password = mocks.password) {
 	} as unknown as Parameters<NonNullable<typeof actions.default>>[0];
 }
 beforeEach(() => {
-	mocks.password = 'a-long-test-password';
+	mocks.password = 'abcd';
 	mocks.limit.mockReset().mockResolvedValue(undefined);
 });
 it('rejects an insecure configuration without issuing a session', async () => {
-	mocks.password = '1234';
+	mocks.password = '123';
 	const e = event();
 	expect(await actions.default!(e)).toMatchObject({ status: 503 });
 	expect(e.cookies.set).not.toHaveBeenCalled();

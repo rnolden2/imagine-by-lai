@@ -1,5 +1,5 @@
 import type { RequestEvent } from '@sveltejs/kit';
-import { getSupabase } from '#lib/server/db';
+import { getDatabase } from '#lib/server/db';
 import { checkResult, requireParent, rpc } from './common';
 import { generationPolicy } from './generation';
 import type { GenerationQuota } from '#lib/games/word-kitchen/generation-quota';
@@ -8,7 +8,7 @@ import { recipeProgress, type Practice } from '#lib/games/word-kitchen/progress'
 import { concepts } from './curated';
 export async function parentData(event: RequestEvent) {
 	requireParent(event);
-	const db = await getSupabase();
+	const db = await getDatabase();
 	const [children, favorites, jobs, recipes, devices, sessions, generationQuota, pointTotals] =
 		await Promise.all([
 			db.from('child_profiles').select('id,name,grade').order('id'),
@@ -82,7 +82,7 @@ export async function parentData(event: RequestEvent) {
 			(pointsByChild.get(Number(row.child_id)) ?? 0) + row.points
 		);
 	const profiles = [];
-	const childRows = checkResult(children) ?? [];
+	const childRows = (checkResult(children) ?? []) as { id: number; name: string; grade: string }[];
 	for (let offset = 0; offset < childRows.length; offset += 4)
 		profiles.push(
 			...(await Promise.all(

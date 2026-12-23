@@ -3,7 +3,7 @@ import { collectStoryImages } from '#lib/server/story-image-cleanup';
 import { createWorkerTask, requireWorkerConfig } from '#lib/server/worker';
 import { reconcileStoryJobs } from '#lib/server/story-jobs';
 export { verifyWorker } from '#lib/server/worker';
-import { getSupabase } from '#lib/server/db';
+import { getDatabase } from '#lib/server/db';
 import { checkResult, rpc } from './common';
 import { enqueueGeneration } from './generation';
 export async function enqueueAndDispatchGeneration(
@@ -23,7 +23,7 @@ export async function enqueueAndDispatchGeneration(
 }
 export async function dispatchOutbox(jobId?: string) {
 	requireWorkerConfig();
-	const db = await getSupabase();
+	const db = await getDatabase();
 	let query = db.from('game_outbox').select('id,payload,next_attempt_at').is('delivered_at', null);
 	if (jobId) query = query.eq('job_id', jobId);
 	const rows =
